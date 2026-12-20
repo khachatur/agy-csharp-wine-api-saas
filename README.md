@@ -22,7 +22,7 @@ This project is designed as a hands-on workspace for practicing AI-assisted deve
 
 ## 📋 Prerequisites
 
-- [.NET SDK](https://dotnet.microsoft.com/download) (8.0 or 9.0)
+- [.NET SDK](https://dotnet.microsoft.com/download) (10.0 LTS)
 - **SQL Server** (SQL Server Express, LocalDB, or Docker container)
 - **EF Core CLI tool** (`dotnet tool install --global dotnet-ef`)
 - **Python 3.12+** (optional, for serving `docs/` locally via `py`)

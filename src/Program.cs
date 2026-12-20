@@ -1,11 +1,40 @@
 using Microsoft.EntityFrameworkCore;
+using WineApi.Auth;
 using WineApi.Data;
+using WineApi.Endpoints;
+
+const string CorsPolicyName = "FrontendCors";
 
 var builder = WebApplication.CreateBuilder(args);
+
+if (builder.Environment.IsDevelopment() && string.IsNullOrWhiteSpace(builder.Configuration["urls"]))
+{
+    builder.WebHost.UseUrls("http://localhost:3000");
+}
 
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 builder.Services.AddDbContext<WineDbContext>(options =>
     options.UseSqlServer(connectionString));
+
+var configuredOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];
+var allowedOrigins = new HashSet<string>(configuredOrigins, StringComparer.OrdinalIgnoreCase)
+{
+    "http://localhost:8000"
+};
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy(CorsPolicyName, policy =>
+    {
+        policy
+            .SetIsOriginAllowed(origin => IsAllowedOrigin(origin, allowedOrigins))
+            .AllowAnyHeader()
+            .WithMethods("GET", "POST", "OPTIONS")
+            .WithExposedHeaders("Retry-After");
+    });
+});
+
+builder.Services.AddApiRateLimiting();
 
 var app = builder.Build();
 
@@ -23,6 +52,44 @@ if (!EF.IsDesignTime)
     await DbSeeder.SeedAsync(dbContext, app.Configuration, app.Environment.ContentRootPath, logger);
 }
 
+app.UseRouting();
+app.UseCors(CorsPolicyName);
+app.UseMiddleware<ApiKeyAuthMiddleware>();
+app.UseRateLimiter();
+
+app.MapSystemEndpoints();
+app.MapSignupEndpoints();
+app.MapWineEndpoints();
+app.MapReferenceEndpoints();
+
 app.Run();
+
+static bool IsAllowedOrigin(string origin, HashSet<string> allowedOrigins)
+{
+    if (allowedOrigins.Contains(origin))
+    {
+        return true;
+    }
+
+    if (!Uri.TryCreate(origin, UriKind.Absolute, out var uri)
+        || !string.Equals(uri.Scheme, Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase)
+        || !uri.IsDefaultPort)
+    {
+        return false;
+    }
+
+    const string gitHubPagesSuffix = ".github.io";
+    if (!uri.Host.EndsWith(gitHubPagesSuffix, StringComparison.OrdinalIgnoreCase))
+    {
+        return false;
+    }
+
+    var subdomain = uri.Host[..^gitHubPagesSuffix.Length];
+    return subdomain.Length > 0
+        && !subdomain.Contains('.')
+        && !subdomain.StartsWith('-')
+        && !subdomain.EndsWith('-')
+        && subdomain.All(c => char.IsAsciiLetterOrDigit(c) || c == '-');
+}
 
 public partial class Program { }
