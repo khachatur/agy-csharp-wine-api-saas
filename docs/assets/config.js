@@ -1,6 +1,6 @@
-// Configure the VinoBase API base URL for your environment.
-// Local development defaults to http://localhost:3000.
-// When deploying docs/ to GitHub Pages, set this to your hosted API URL.
-window.VINOBASE_CONFIG = {
+// Default VinoBase API base URL.
+// Override at runtime via the "API Server" setting in the Explorer UI,
+// or by passing ?api=https://your-api-url in the browser address bar.
+window.VINOBASE_CONFIG = Object.freeze({
   API_BASE_URL: "http://localhost:3000"
-};
+});

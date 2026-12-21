@@ -3,163 +3,779 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VinoBase — Wine Ratings API</title>
+  <title>VinoBase API — 32,780+ Wine Ratings &amp; Live Explorer</title>
+  <meta name="description" content="Production-ready REST API over 32,780+ expert wine ratings across 404 regions and 8 varieties. Instant SHA-256 API keys, per-tier rate limits, OpenAPI 3.0, and a live Wine Explorer.">
+  <meta name="theme-color" content="#160c10">
+  <link rel="canonical" href="https://khachatur.github.io/agy-csharp-wine-api-saas/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="VinoBase API — 32,780+ Wine Ratings for Modern Apps">
+  <meta property="og:description" content="Search, filter, and explore 32,780+ expert wine ratings via a fast C# / .NET REST API with SHA-256 keys and OpenAPI 3.0.">
+  <meta property="og:url" content="https://khachatur.github.io/agy-csharp-wine-api-saas/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Bootstrap 5.3 & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#top">
-        <span class="brand-mark" aria-hidden="true">V</span>
-        <span>VinoBase API</span>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark vb-navbar sticky-top py-3">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#top" aria-label="VinoBase Home">
+        <img src="assets/logo.svg" alt="VinoBase" height="36">
       </a>
-      <div class="header-meta">
-        <span id="health-badge" class="status-pill">Checking API…</span>
-        <a id="openapi-link" class="nav-link" href="http://localhost:3000/openapi.yaml" target="_blank" rel="noopener">OpenAPI Spec</a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto gap-lg-3 my-3 my-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+          <li class="nav-item"><a class="nav-link" href="#explorer">Live Explorer</a></li>
+          <li class="nav-item"><a class="nav-link" href="#endpoints">Endpoints</a></li>
+          <li class="nav-item"><a class="nav-link" href="#quickstart">Quick Start</a></li>
+          <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li>
+          <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+          <span id="health-badge" class="vb-status-pill" aria-live="polite">
+            <span class="vb-status-dot" aria-hidden="true"></span>
+            <span id="health-label">Checking API…</span>
+          </span>
+          <a href="#signup" class="btn btn-vb-gold btn-sm px-3 py-2">Get Free Key</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header id="top" class="vb-hero">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <span class="vb-eyebrow mb-3">
+            <i class="bi bi-stars" aria-hidden="true"></i> C# / .NET 10 REST API · OpenAPI 3.0.3
+          </span>
+          <h1 class="vb-hero-title font-display fw-bold mb-3">
+            Power Your App With <span class="accent">32,780+ Expert</span> Wine Ratings
+          </h1>
+          <p class="vb-hero-sub mb-4">
+            Ship wine discovery, full-text tasting search, and regional filters in minutes—backed by EF Core, SQL Server, SHA-256 hashed API keys, and a live interactive explorer.
+          </p>
+          <div class="d-flex flex-wrap gap-3 mb-4">
+            <a href="#signup" class="btn btn-vb-gold">
+              Start Free — 30 req/min <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+            </a>
+            <a href="#explorer" class="btn btn-vb-outline-light">
+              <i class="bi bi-search me-1" aria-hidden="true"></i> Open Live Explorer
+            </a>
+          </div>
+          <div class="vb-trust-note d-flex flex-wrap gap-3">
+            <span><i class="bi bi-shield-check text-warning me-1" aria-hidden="true"></i> SHA-256 hashed keys</span>
+            <span><i class="bi bi-lightning-charge text-warning me-1" aria-hidden="true"></i> Instant provisioning</span>
+            <span><i class="bi bi-file-earmark-code text-warning me-1" aria-hidden="true"></i> No credit card required</span>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="vb-code-window">
+            <div class="vb-code-header">
+              <div class="vb-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span class="font-mono text-truncate">GET /wines?region=Ribera%20del%20Duero%2C%20Spain&amp;min_rating=92</span>
+              <span class="badge bg-success-subtle text-success-emphasis flex-shrink-0">200 OK</span>
+            </div>
+            <pre class="vb-code-body font-mono"><code>{
+  <span class="tok-key">"items"</span>: [
+    {
+      <span class="tok-key">"id"</span>: <span class="tok-num">7</span>,
+      <span class="tok-key">"name"</span>: <span class="tok-str">"12 Linajes Crianza 2014"</span>,
+      <span class="tok-key">"grape"</span>: <span class="tok-dim">null</span>,
+      <span class="tok-key">"region"</span>: <span class="tok-str">"Ribera del Duero, Spain"</span>,
+      <span class="tok-key">"variety"</span>: <span class="tok-str">"Red Wine"</span>,
+      <span class="tok-key">"rating"</span>: <span class="tok-num">92.0</span>,
+      <span class="tok-key">"notes"</span>: <span class="tok-str">"Intense wild black fruits, black pepper, cloves and mineral aftertaste."</span>
+    },
+    {
+      <span class="tok-key">"id"</span>: <span class="tok-num">8</span>,
+      <span class="tok-key">"name"</span>: <span class="tok-str">"12 Linajes Reserva 2012"</span>,
+      <span class="tok-key">"grape"</span>: <span class="tok-dim">null</span>,
+      <span class="tok-key">"region"</span>: <span class="tok-str">"Ribera del Duero, Spain"</span>,
+      <span class="tok-key">"variety"</span>: <span class="tok-str">"Red Wine"</span>,
+      <span class="tok-key">"rating"</span>: <span class="tok-num">94.0</span>,
+      <span class="tok-key">"notes"</span>: <span class="tok-str">"Predominance of mineral notes, cherry jam, silky balanced tannins."</span>
+    }
+  ],
+  <span class="tok-key">"total"</span>: <span class="tok-num">2</span>,
+  <span class="tok-key">"limit"</span>: <span class="tok-num">20</span>,
+  <span class="tok-key">"offset"</span>: <span class="tok-num">0</span>
+}</code></pre>
+          </div>
+        </div>
       </div>
     </div>
   </header>
 
-  <main id="top" class="container">
-    <section class="hero">
-      <div>
-        <h1>32,780+ Wine Ratings over a Fast C# REST API</h1>
-        <p>
-          Search, filter by region, variety, and score (85–99), with SHA-256 hashed API keys,
-          per-tier rate limiting, and a clean OpenAPI 3.0 contract.
+  <!-- Stats Strip -->
+  <section class="vb-stats-bar" aria-label="Catalog statistics">
+    <div class="container">
+      <div class="vb-stats-card">
+        <div class="row g-4 text-center">
+          <div class="col-6 col-md-3">
+            <div class="vb-stat-value">32,780+</div>
+            <div class="vb-stat-label">Structured Wine Ratings</div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="vb-stat-value">404</div>
+            <div class="vb-stat-label">Global Wine Regions</div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="vb-stat-value">85–99</div>
+            <div class="vb-stat-label">Verified Score Scale</div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="vb-stat-value">8</div>
+            <div class="vb-stat-label">RESTful Endpoints</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="vb-section">
+    <div class="container">
+      <div class="row justify-content-center text-center mb-5">
+        <div class="col-lg-7">
+          <div class="vb-section-tag mb-2">Built For Shipping Fast</div>
+          <h2 class="vb-section-title font-display fw-bold mb-3">
+            Everything You Need to Launch Wine Features Today
+          </h2>
+          <p class="text-muted mb-0">
+            Stop spending weeks cleaning CSV datasets or building auth plumbing. Integrate with a crisp JSON contract built on ASP.NET Core Minimal APIs, EF Core, and SQL Server.
+          </p>
+        </div>
+      </div>
+
+      <div class="row g-4 mb-5">
+        <div class="col-md-6 col-lg-4">
+          <div class="vb-feature-card">
+            <div class="vb-icon-box"><i class="bi bi-funnel-fill" aria-hidden="true"></i></div>
+            <h3 class="h5 fw-bold mb-2">Precision Filtering &amp; Pagination</h3>
+            <p class="text-muted mb-0">
+              Slice 32,780+ wines by <code>region</code>, <code>variety</code>, <code>min_rating</code>, and <code>max_rating</code> with predictable <code>limit</code> and <code>offset</code> pagination.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="vb-feature-card">
+            <div class="vb-icon-box"><i class="bi bi-search" aria-hidden="true"></i></div>
+            <h3 class="h5 fw-bold mb-2">Full-Text Tasting Search</h3>
+            <p class="text-muted mb-0">
+              Search across wine names, regions, varieties, and rich tasting notes with full Unicode support for terms like <em>Pink and Rosé</em> or <em>crème</em>.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="vb-feature-card">
+            <div class="vb-icon-box"><i class="bi bi-shield-lock-fill" aria-hidden="true"></i></div>
+            <h3 class="h5 fw-bold mb-2">SHA-256 Hashed API Keys</h3>
+            <p class="text-muted mb-0">
+              Every <code>wk_...</code> key is cryptographically generated, stored strictly as a SHA-256 hash in SQL Server, and returned only once at signup.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="vb-feature-card">
+            <div class="vb-icon-box"><i class="bi bi-speedometer2" aria-hidden="true"></i></div>
+            <h3 class="h5 fw-bold mb-2">Per-Tier Rate Limiting</h3>
+            <p class="text-muted mb-0">
+              Fair fixed-window quotas at <strong>30 req/min</strong> (Free) and <strong>300 req/min</strong> (Pro), returning <code>429</code> with standard <code>Retry-After</code> headers.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="vb-feature-card">
+            <div class="vb-icon-box"><i class="bi bi-diagram-3-fill" aria-hidden="true"></i></div>
+            <h3 class="h5 fw-bold mb-2">OpenAPI 3.0.3 Contract</h3>
+            <p class="text-muted mb-0">
+              Fetch the live specification straight from <code>GET /openapi.yaml</code> to generate typed SDKs, Postman collections, or contract tests.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="vb-feature-card">
+            <div class="vb-icon-box"><i class="bi bi-box-seam-fill" aria-hidden="true"></i></div>
+            <h3 class="h5 fw-bold mb-2">Docker &amp; CI/CD Verified</h3>
+            <p class="text-muted mb-0">
+              Non-root multi-stage container with built-in <code>healthcheck</code> subcommand, verified end-to-end against SQL Server 2022 in GitHub Actions.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="row align-items-center g-4">
+        <div class="col-lg-6">
+          <img src="assets/wine-data-visual.svg" alt="Wine rating distribution snapshot from 85 to 99" class="img-fluid rounded-4 shadow-sm w-100">
+        </div>
+        <div class="col-lg-6">
+          <div class="vb-section-tag mb-2">Rich Appellation Coverage</div>
+          <h3 class="h2 font-display fw-bold mb-3">From Wine Shops to Sommelier Assistants</h3>
+          <p class="text-muted mb-4">
+            Every record includes wine name, region, variety, numeric score, and tasting notes across iconic appellations like <strong>Napa Valley</strong> (2,948 wines), <strong>Sonoma County</strong>, <strong>Columbia Valley</strong>, <strong>Willamette Valley</strong>, <strong>Chateauneuf-du-Pape</strong>, <strong>Tuscany</strong>, and <strong>Ribera del Duero</strong>.
+          </p>
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <div class="p-3 rounded-3 bg-white border">
+                <div class="fw-bold small text-uppercase text-muted mb-1">Top Variety</div>
+                <div class="fw-semibold">Red Wine (23,350+)</div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="p-3 rounded-3 bg-white border">
+                <div class="fw-bold small text-uppercase text-muted mb-1">More Categories</div>
+                <div class="fw-semibold">White, Sparkling, Rosé</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Interactive Wine Explorer -->
+  <section id="explorer" class="vb-section bg-white border-top border-bottom">
+    <div class="container">
+      <div class="row align-items-end justify-content-between g-3 mb-4">
+        <div class="col-lg-7">
+          <div class="vb-section-tag mb-2">Interactive Sandbox</div>
+          <h2 class="vb-section-title font-display fw-bold mb-2">Live Wine Explorer</h2>
+          <p class="text-muted mb-0">
+            Connected to <code class="font-mono text-dark" data-api-base>http://localhost:3000</code> · Test search, region filtering, pagination, and inspect real JSON responses.
+          </p>
+        </div>
+        <div class="col-lg-auto d-flex gap-2 flex-wrap">
+          <button class="btn btn-outline-secondary btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#serverSettings" aria-expanded="false" aria-controls="serverSettings">
+            <i class="bi bi-sliders me-1" aria-hidden="true"></i>API Server
+          </button>
+          <a data-openapi-link href="http://localhost:3000/openapi.yaml" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-sm fw-semibold">
+            <i class="bi bi-file-earmark-text me-1" aria-hidden="true"></i>openapi.yaml
+          </a>
+        </div>
+      </div>
+
+      <!-- Collapsible API Server Override (handy for Cloudflare Tunnel / hosted APIs) -->
+      <div id="serverSettings" class="collapse mb-3">
+        <div class="vb-server-settings">
+          <div class="row g-2 align-items-end">
+            <div class="col-md-8">
+              <label for="server-url-input" class="form-label fw-semibold small mb-1">
+                API Base URL <span class="text-muted fw-normal">(also supports <code>?api=https://…</code> query param)</span>
+              </label>
+              <input id="server-url-input" type="url" class="form-control vb-form-control font-mono form-control-sm" placeholder="https://your-tunnel.trycloudflare.com">
+            </div>
+            <div class="col-md-4 d-flex gap-2">
+              <button id="save-server-btn" type="button" class="btn btn-vb-wine btn-sm flex-grow-1 py-2">Connect</button>
+              <button id="reset-server-btn" type="button" class="btn btn-outline-secondary btn-sm py-2">Reset</button>
+            </div>
+          </div>
+          <div id="server-message" class="alert d-none mt-2 mb-0 small" role="status"></div>
+        </div>
+      </div>
+
+      <div class="vb-explorer-shell">
+        <!-- API key toolbar -->
+        <div class="vb-explorer-toolbar">
+          <div class="row g-2 align-items-end">
+            <div class="col-lg-8">
+              <label for="api-key-input" class="form-label fw-semibold small mb-1">
+                <span>API key (<code>x-api-key</code>)</span>
+              </label>
+              <div class="input-group">
+                <input id="api-key-input" type="password" class="form-control vb-form-control font-mono" placeholder="wk_..." autocomplete="off">
+                <button id="toggle-key-visibility" class="btn btn-outline-secondary bg-white" type="button" aria-label="Show API key">Show</button>
+              </div>
+            </div>
+            <div class="col-lg-4 d-flex gap-2">
+              <button id="use-key-btn" class="btn btn-vb-wine flex-grow-1" type="button">Use Key</button>
+              <button id="clear-key-btn" class="btn btn-outline-secondary bg-white" type="button">Clear</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="vb-explorer-body">
+          <!-- Filters -->
+          <form id="filter-form" class="row g-3 align-items-end mb-3">
+            <div class="col-md-6 col-lg-3">
+              <label for="search-input" class="form-label fw-semibold small mb-1">Search keyword</label>
+              <input id="search-input" type="search" class="form-control vb-form-control" placeholder="e.g. Cabernet, crème, Ribera">
+            </div>
+            <div class="col-md-6 col-lg-3">
+              <label for="region-select" class="form-label fw-semibold small mb-1">Region</label>
+              <select id="region-select" class="form-select vb-form-control">
+                <option value="">All regions (404)</option>
+              </select>
+            </div>
+            <div class="col-md-6 col-lg-2">
+              <label for="variety-select" class="form-label fw-semibold small mb-1">Variety</label>
+              <select id="variety-select" class="form-select vb-form-control">
+                <option value="">All varieties</option>
+              </select>
+            </div>
+            <div class="col-6 col-md-3 col-lg-1">
+              <label for="min-rating-input" class="form-label fw-semibold small mb-1">Min</label>
+              <input id="min-rating-input" type="number" min="0" max="100" step="1" class="form-control vb-form-control" placeholder="85">
+            </div>
+            <div class="col-6 col-md-3 col-lg-1">
+              <label for="max-rating-input" class="form-label fw-semibold small mb-1">Max</label>
+              <input id="max-rating-input" type="number" min="0" max="100" step="1" class="form-control vb-form-control" placeholder="99">
+            </div>
+            <div class="col-md-4 col-lg-2">
+              <label for="limit-select" class="form-label fw-semibold small mb-1">Per page</label>
+              <select id="limit-select" class="form-select vb-form-control">
+                <option value="12" selected>12</option>
+                <option value="24">24</option>
+                <option value="50">50</option>
+              </select>
+            </div>
+            <div class="col-12 d-flex flex-wrap gap-2 align-items-center">
+              <button id="query-btn" class="btn btn-vb-wine" type="submit">
+                <i class="bi bi-play-fill me-1" aria-hidden="true"></i>Query Wines
+              </button>
+              <button id="reset-filters-btn" class="btn btn-outline-secondary" type="button">Reset</button>
+              <span id="search-mode-note" class="badge bg-warning-subtle text-warning-emphasis d-none py-2 px-3">
+                <i class="bi bi-info-circle me-1" aria-hidden="true"></i>Using <code>/wines/search?q=</code> across name, grape, region, variety &amp; notes
+              </span>
+            </div>
+          </form>
+
+          <!-- Alert -->
+          <div id="explorer-alert" class="alert d-none mb-3 small" role="status" aria-live="polite"></div>
+
+          <!-- Request Inspector Bar -->
+          <div id="request-bar" class="vb-request-bar font-mono d-none mb-3">
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+              <span id="request-method" class="badge bg-success text-white">GET</span>
+              <span id="request-url" class="req-url">/wines</span>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <span id="request-status" class="badge bg-success-subtle text-success-emphasis">200</span>
+              <span id="request-time" class="text-white-50">—</span>
+            </div>
+          </div>
+
+          <!-- Summary & View Toggle -->
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+            <span id="results-summary" class="text-muted small fw-medium"></span>
+            <div class="btn-group btn-group-sm" role="group" aria-label="Results view mode">
+              <button id="view-cards-btn" type="button" class="btn btn-outline-secondary active">
+                <i class="bi bi-grid-3x2-gap me-1" aria-hidden="true"></i>Cards
+              </button>
+              <button id="view-json-btn" type="button" class="btn btn-outline-secondary">
+                <i class="bi bi-braces me-1" aria-hidden="true"></i>Raw JSON
+              </button>
+            </div>
+          </div>
+
+          <!-- Empty State -->
+          <div id="explorer-empty-state" class="vb-empty-state">
+            <i class="bi bi-key text-secondary fs-2 d-block mb-2" aria-hidden="true"></i>
+            <h3 class="h6 fw-bold mb-1">Connect an API Key to Explore 32,780+ Wines</h3>
+            <p class="text-muted small mb-3 mx-auto" style="max-width: 48ch;">
+              Generate a free <code>wk_...</code> key below (or paste an existing one above) to search, filter by region or rating, and inspect live JSON responses.
+            </p>
+            <a href="#signup" class="btn btn-vb-wine btn-sm px-3">Generate Free API Key</a>
+          </div>
+
+          <!-- Wine Grid -->
+          <div id="wine-grid" class="row g-3 d-none"></div>
+
+          <!-- Raw JSON Output -->
+          <div id="raw-json-wrap" class="d-none">
+            <pre id="raw-json-output" class="vb-raw-json font-mono"></pre>
+          </div>
+
+          <!-- Pagination -->
+          <div id="pagination" class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-4 pt-3 border-top d-none">
+            <button id="prev-page-btn" class="btn btn-outline-secondary btn-sm px-3" type="button">
+              <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Previous
+            </button>
+            <span id="page-info" class="text-muted small fw-medium"></span>
+            <button id="next-page-btn" class="btn btn-outline-secondary btn-sm px-3" type="button">
+              Next<i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- API Reference -->
+  <section id="endpoints" class="vb-section">
+    <div class="container">
+      <div class="row align-items-end justify-content-between g-3 mb-4">
+        <div class="col-lg-7">
+          <div class="vb-section-tag mb-2">API Reference</div>
+          <h2 class="vb-section-title font-display fw-bold mb-2">Clean, Predictable REST Endpoints</h2>
+          <p class="text-muted mb-0">
+            Base URL: <code class="font-mono text-dark" data-api-base>http://localhost:3000</code> · Pass your key in the <code class="font-mono text-dark">x-api-key</code> header for protected endpoints.
+          </p>
+        </div>
+        <div class="col-lg-auto">
+          <a data-openapi-link href="http://localhost:3000/openapi.yaml" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-sm px-3 py-2 fw-semibold">
+            <i class="bi bi-file-earmark-text me-1" aria-hidden="true"></i>Open openapi.yaml
+          </a>
+        </div>
+      </div>
+
+      <div class="vb-endpoint-card">
+        <div class="table-responsive">
+          <table class="table table-vb mb-0">
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Path</th>
+                <th>API Key Required</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="vb-method vb-method-get">GET</span></td>
+                <td><code class="font-mono">/health</code></td>
+                <td><span class="badge rounded-pill vb-auth-no">No</span></td>
+                <td class="text-muted small">Service health status probe (<code>{"status":"ok"}</code>)</td>
+              </tr>
+              <tr>
+                <td><span class="vb-method vb-method-get">GET</span></td>
+                <td><code class="font-mono">/openapi.yaml</code></td>
+                <td><span class="badge rounded-pill vb-auth-no">No</span></td>
+                <td class="text-muted small">Download the full OpenAPI 3.0.3 contract in YAML</td>
+              </tr>
+              <tr>
+                <td><span class="vb-method vb-method-post">POST</span></td>
+                <td><code class="font-mono">/signup</code></td>
+                <td><span class="badge rounded-pill vb-auth-no">No</span></td>
+                <td class="text-muted small">Register email &amp; receive a one-time <code>wk_...</code> API key (<code>201 Created</code>)</td>
+              </tr>
+              <tr>
+                <td><span class="vb-method vb-method-get">GET</span></td>
+                <td><code class="font-mono">/wines?region=&amp;variety=&amp;min_rating=&amp;max_rating=&amp;limit=&amp;offset=</code></td>
+                <td><span class="badge rounded-pill vb-auth-yes">Yes</span></td>
+                <td class="text-muted small">Paginated wine catalog with case-insensitive filtering</td>
+              </tr>
+              <tr>
+                <td><span class="vb-method vb-method-get">GET</span></td>
+                <td><code class="font-mono">/wines/search?q=</code></td>
+                <td><span class="badge rounded-pill vb-auth-yes">Yes</span></td>
+                <td class="text-muted small">Keyword search across name, region, variety, grape &amp; tasting notes</td>
+              </tr>
+              <tr>
+                <td><span class="vb-method vb-method-get">GET</span></td>
+                <td><code class="font-mono">/wines/region/{region}</code></td>
+                <td><span class="badge rounded-pill vb-auth-yes">Yes</span></td>
+                <td class="text-muted small">Paginated wines for a specific region (URL-encoded supported)</td>
+              </tr>
+              <tr>
+                <td><span class="vb-method vb-method-get">GET</span></td>
+                <td><code class="font-mono">/regions</code></td>
+                <td><span class="badge rounded-pill vb-auth-yes">Yes</span></td>
+                <td class="text-muted small">All 404 distinct wine regions sorted alphabetically</td>
+              </tr>
+              <tr>
+                <td><span class="vb-method vb-method-get">GET</span></td>
+                <td><code class="font-mono">/varieties</code></td>
+                <td><span class="badge rounded-pill vb-auth-yes">Yes</span></td>
+                <td class="text-muted small">All distinct wine varieties available in the catalog</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="alert alert-light border mt-3 mb-0 small text-muted d-flex align-items-center gap-2">
+        <i class="bi bi-info-circle-fill text-secondary flex-shrink-0" aria-hidden="true"></i>
+        <span><strong>Dataset note:</strong> The <code>grape</code> field is nullable and currently empty in the source dataset (<code>null</code> in JSON responses). Empty query parameters such as <code>?limit=&amp;offset=</code> safely fall back to defaults (<code>limit=20</code>, <code>offset=0</code>).</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Start -->
+  <section id="quickstart" class="vb-section vb-dark-band">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-5">
+          <div class="text-warning fw-bold text-uppercase small mb-2" style="letter-spacing: 0.08em;">Developer Experience</div>
+          <h2 class="font-display fw-bold display-6 mb-3">From Zero to First Wine Query in 30 Seconds</h2>
+          <p class="opacity-75 mb-4">
+            Snippets automatically use your active API server URL and API key. Predictable errors (<code>400</code>, <code>401</code>, <code>409</code>, <code>429</code>) and CORS headers ready for browser apps.
+          </p>
+          <ul class="list-unstyled vb-check-list mb-0">
+            <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span><strong>Step 1:</strong> Call <code>POST /signup</code> with your email.</span></li>
+            <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span><strong>Step 2:</strong> Save your one-time <code>wk_...</code> key securely.</span></li>
+            <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span><strong>Step 3:</strong> Pass <code>x-api-key</code> to query wines, regions, and varieties.</span></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-7">
+          <div class="vb-code-window">
+            <div class="vb-code-header flex-wrap gap-2">
+              <ul class="nav nav-pills vb-pills" id="langTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link active" id="curl-tab" data-bs-toggle="pill" data-bs-target="#curl-pane" type="button" role="tab">cURL</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" id="ps-tab" data-bs-toggle="pill" data-bs-target="#ps-pane" type="button" role="tab">PowerShell</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" id="js-tab" data-bs-toggle="pill" data-bs-target="#js-pane" type="button" role="tab">JavaScript</button>
+                </li>
+              </ul>
+              <button id="copy-snippet-btn" class="btn btn-sm btn-outline-light py-1 px-2 font-mono" type="button">Copy</button>
+            </div>
+            <div class="tab-content">
+              <div class="tab-pane fade show active" id="curl-pane" role="tabpanel">
+                <pre class="vb-code-body font-mono" id="code-curl"></pre>
+              </div>
+              <div class="tab-pane fade" id="ps-pane" role="tabpanel">
+                <pre class="vb-code-body font-mono" id="code-ps"></pre>
+              </div>
+              <div class="tab-pane fade" id="js-pane" role="tabpanel">
+                <pre class="vb-code-body font-mono" id="code-js"></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="vb-section">
+    <div class="container">
+      <div class="row justify-content-center text-center mb-5">
+        <div class="col-lg-7">
+          <div class="vb-section-tag mb-2">Simple Pricing</div>
+          <h2 class="vb-section-title font-display fw-bold mb-2">Start Free, Scale Rate Limits in One Click</h2>
+          <p class="text-muted mb-0">
+            MVP billing is currently mocked—choose either tier during signup to test both rate-limit policies immediately.
+          </p>
+        </div>
+      </div>
+
+      <div class="row g-4 justify-content-center">
+        <div class="col-md-6 col-lg-5">
+          <div class="vb-pricing-card">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h3 class="h4 fw-bold mb-0">Free</h3>
+              <span class="badge bg-secondary-subtle text-secondary-emphasis">MVP Tier</span>
+            </div>
+            <div class="mb-3">
+              <span class="vb-price">$0</span>
+              <span class="text-muted">/ month</span>
+            </div>
+            <p class="text-muted mb-4">Ideal for prototyping, hackathons, and personal wine apps.</p>
+            <ul class="list-unstyled vb-check-list mb-4 flex-grow-1">
+              <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span><strong>30 requests / minute</strong> per API key</span></li>
+              <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>All <strong>8 endpoints</strong> &amp; 32,780+ wine ratings</span></li>
+              <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Region, variety, rating &amp; keyword search</span></li>
+              <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>SHA-256 hashed <code>wk_...</code> API key</span></li>
+              <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>OpenAPI 3.0.3 spec access</span></li>
+            </ul>
+            <a href="#signup" data-select-tier="free" class="btn btn-vb-wine w-100">Create Free Key</a>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-5">
+          <div class="vb-pricing-card featured">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h3 class="h4 fw-bold mb-0">Pro</h3>
+              <span class="badge" style="background: rgba(223, 190, 120, 0.2); color: #f0d596;">10× Throughput · Mocked</span>
+            </div>
+            <div class="mb-3">
+              <span class="vb-price text-white">$29</span>
+              <span class="text-white-50">/ month (mocked)</span>
+            </div>
+            <p class="text-white-50 mb-4">Built for production catalogs, e-commerce filters, and high-traffic search.</p>
+            <ul class="list-unstyled vb-check-list mb-4 flex-grow-1">
+              <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span><strong>300 requests / minute</strong> per API key</span></li>
+              <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Everything in the Free tier</span></li>
+              <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Standard <code>429</code> + <code>Retry-After</code> headers</span></li>
+              <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>CORS support for browser &amp; GitHub Pages apps</span></li>
+              <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Self-host ready with Docker &amp; SQL Server</span></li>
+            </ul>
+            <a href="#signup" data-select-tier="pro" class="btn btn-vb-gold w-100">Try Pro Tier (Mocked)</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Instant Signup -->
+  <section id="signup" class="vb-section bg-white border-top border-bottom">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <div class="vb-section-tag mb-2">Instant Access</div>
+          <h2 class="vb-section-title font-display fw-bold mb-3">Generate Your <code>wk_</code> API Key Now</h2>
+          <p class="text-muted mb-4">
+            Submit your email to call <code>POST /signup</code> directly against <code class="font-mono text-dark" data-api-base>http://localhost:3000</code>. Your key is hashed with SHA-256 before storage, shown once, and automatically loaded into the Live Explorer.
+          </p>
+          <div class="d-flex flex-column gap-2 small text-muted">
+            <div><i class="bi bi-check2 text-success me-2" aria-hidden="true"></i>No password or credit card needed (billing is mocked).</div>
+            <div><i class="bi bi-check2 text-success me-2" aria-hidden="true"></i>Duplicate emails return a clean <code>409 Conflict</code> response.</div>
+            <div><i class="bi bi-check2 text-success me-2" aria-hidden="true"></i>Automatic Explorer activation for immediate querying.</div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="vb-signup-card">
+            <form id="signup-form">
+              <div class="mb-3">
+                <label for="signup-email" class="form-label fw-semibold">Work or personal email</label>
+                <input id="signup-email" type="email" class="form-control vb-form-control form-control-lg" placeholder="you@example.com" required>
+              </div>
+              <div class="mb-3">
+                <label for="signup-tier" class="form-label fw-semibold">Select tier</label>
+                <select id="signup-tier" class="form-select vb-form-control form-select-lg">
+                  <option value="free">Free — 30 req/min</option>
+                  <option value="pro">Pro — 300 req/min (mocked)</option>
+                </select>
+              </div>
+              <button id="signup-submit" type="submit" class="btn btn-vb-wine w-100 btn-lg">
+                Get My API Key <i class="bi bi-key ms-1" aria-hidden="true"></i>
+              </button>
+            </form>
+
+            <div id="signup-alert" class="alert d-none mt-3 mb-0 small" role="status" aria-live="polite"></div>
+
+            <div id="key-reveal-box" class="alert alert-warning d-none mt-3 mb-0">
+              <div class="fw-semibold small mb-2">
+                <i class="bi bi-exclamation-triangle-fill me-1" aria-hidden="true"></i>Save this key now — it is shown only once:
+              </div>
+              <div class="d-flex gap-2 align-items-center flex-wrap">
+                <code id="key-reveal-value" class="font-mono bg-white border rounded px-2 py-1 flex-grow-1 text-break text-dark"></code>
+                <button id="copy-reveal-key-btn" type="button" class="btn btn-sm btn-dark">Copy key</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="vb-section">
+    <div class="container">
+      <div class="row justify-content-center text-center mb-5">
+        <div class="col-lg-7">
+          <div class="vb-section-tag mb-2">FAQ</div>
+          <h2 class="vb-section-title font-display fw-bold mb-0">Frequently Asked Questions</h2>
+        </div>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="accordion vb-accordion" id="faqAccordion">
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                  How are API keys stored and authenticated?
+                </button>
+              </h3>
+              <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-muted">
+                  Keys are prefixed with <code>wk_</code>, generated with cryptographic randomness, and hashed with SHA-256 before storage in SQL Server. The raw key is returned only once at <code>POST /signup</code> and sent on protected requests via the <code>x-api-key</code> header.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                  What happens when I exceed my rate limit?
+                </button>
+              </h3>
+              <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-muted">
+                  The API responds with HTTP <code>429 Too Many Requests</code>, a JSON error body (<code>rate_limit_exceeded</code>), and a <code>Retry-After</code> header indicating how many seconds to wait. Public routes (<code>/health</code>, <code>/openapi.yaml</code>, <code>/signup</code>) are excluded from API-key rate limits.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                  How do I connect GitHub Pages to a local API via Cloudflare Tunnel?
+                </button>
+              </h3>
+              <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-muted">
+                  Run <code>cloudflared tunnel --url http://localhost:3000</code>, then click <strong>API Server</strong> inside the Live Explorer above to paste your <code>https://….trycloudflare.com</code> URL—or share a direct link with <code>?api=https://….trycloudflare.com</code>.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                  How do I self-host the API with Docker?
+                </button>
+              </h3>
+              <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-muted">
+                  The repository includes a multi-stage <code>Dockerfile</code> producing a non-root container image with a built-in <code>healthcheck</code> CLI subcommand, CI/CD publishing to GHCR, and <code>deploy/smoke-test.sh</code> for end-to-end verification.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="pb-5">
+    <div class="container">
+      <div class="vb-cta-banner text-center">
+        <h2 class="font-display fw-bold display-6 mb-3">Ready to Build a Smarter Wine Experience?</h2>
+        <p class="opacity-75 mx-auto mb-4" style="max-width: 56ch;">
+          Get your free API key in seconds and explore 32,780+ ratings, 404 regions, and rich tasting notes right in your browser.
         </p>
-        <div class="hero-stats">
-          <div class="stat">
-            <strong>32,780</strong>
-            <span>Wine ratings</span>
-          </div>
-          <div class="stat">
-            <strong>404</strong>
-            <span>Regions</span>
-          </div>
-          <div class="stat">
-            <strong>85–99</strong>
-            <span>Rating range</span>
-          </div>
-          <div class="stat">
-            <strong>30 / 300</strong>
-            <span>Free / Pro req/min</span>
-          </div>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+          <a href="#signup" class="btn btn-vb-gold btn-lg">Get Your Free API Key</a>
+          <a href="#explorer" class="btn btn-vb-outline-light btn-lg">Try Live Explorer</a>
         </div>
       </div>
+    </div>
+  </section>
 
-      <section class="card" aria-labelledby="signup-heading">
-        <h2 id="signup-heading">Get an API Key</h2>
-        <p class="card-subtitle">Billing is mocked. Keys are hashed with SHA-256 and shown only once.</p>
-        <form id="signup-form" class="form-grid">
-          <label>
-            Email address
-            <input id="signup-email" type="email" name="email" placeholder="you@example.com" required>
-          </label>
-          <label>
-            Tier
-            <select id="signup-tier" name="tier">
-              <option value="free">Free (30 req/min)</option>
-              <option value="pro">Pro (300 req/min — mocked)</option>
-            </select>
-          </label>
-          <button id="signup-submit" class="btn btn-primary" type="submit">Generate API Key</button>
-        </form>
-        <div id="signup-message" class="alert hidden" role="status"></div>
-        <div id="key-reveal" class="key-reveal hidden">
-          <p>Copy your API key now — it will not be shown again:</p>
-          <div class="key-code-row">
-            <code id="key-reveal-value"></code>
-            <button id="copy-key-btn" class="btn btn-secondary" type="button">Copy key</button>
-          </div>
+  <!-- Footer -->
+  <footer class="vb-footer">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-md-5">
+          <img src="assets/logo.svg" alt="VinoBase" height="32" class="mb-2">
+          <p class="mb-0 small">Modern C# / .NET 10 wine ratings API backed by EF Core &amp; SQL Server. Licensed under MIT.</p>
         </div>
-      </section>
-    </section>
-
-    <section class="section">
-      <div class="card">
-        <h2>Explore Wines</h2>
-        <p class="card-subtitle">Connected to <code id="api-base-display">http://localhost:3000</code></p>
-
-        <div class="key-bar">
-          <label>
-            <span>API key (<code>x-api-key</code>)</span>
-            <input id="api-key-input" type="password" placeholder="wk_..." autocomplete="off">
-          </label>
-          <div class="btn-row">
-            <button id="save-key-btn" class="btn btn-primary" type="button">Use Key</button>
-            <button id="clear-key-btn" class="btn btn-secondary" type="button">Clear</button>
-          </div>
-        </div>
-
-        <form id="filter-form" class="filter-grid">
-          <label>
-            Search keyword
-            <input id="search-input" type="search" placeholder="e.g. Cabernet, crème, Ribera">
-          </label>
-          <label>
-            Region
-            <select id="region-select">
-              <option value="">All regions</option>
-            </select>
-          </label>
-          <label>
-            Variety
-            <select id="variety-select">
-              <option value="">All varieties</option>
-            </select>
-          </label>
-          <label>
-            Min rating
-            <input id="min-rating-input" type="number" min="0" max="100" step="1" placeholder="85">
-          </label>
-          <label>
-            Max rating
-            <input id="max-rating-input" type="number" min="0" max="100" step="1" placeholder="99">
-          </label>
-          <label>
-            Per page
-            <select id="limit-select">
-              <option value="10">10</option>
-              <option value="20" selected>20</option>
-              <option value="50">50</option>
-            </select>
-          </label>
-          <div class="btn-row">
-            <button class="btn btn-primary" type="submit">Query Wines</button>
-            <button id="reset-filters-btn" class="btn btn-secondary" type="button">Reset</button>
-          </div>
-        </form>
-
-        <div id="explorer-message" class="alert hidden" role="status"></div>
-
-        <div class="results-header">
-          <span id="results-summary" class="results-summary">Sign up or paste an API key to explore wines.</span>
-        </div>
-
-        <div id="wine-grid" class="wine-grid"></div>
-
-        <div id="pagination" class="pagination hidden">
-          <button id="prev-page-btn" class="btn btn-secondary" type="button">Previous</button>
-          <span id="page-info" class="results-summary"></span>
-          <button id="next-page-btn" class="btn btn-secondary" type="button">Next</button>
+        <div class="col-md-7 text-md-end d-flex flex-wrap justify-content-md-end gap-4">
+          <a href="#features">Features</a>
+          <a href="#explorer">Explorer</a>
+          <a href="#endpoints">Endpoints</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+          <a data-openapi-link href="http://localhost:3000/openapi.yaml" target="_blank" rel="noopener noreferrer">OpenAPI Spec</a>
         </div>
       </div>
-    </section>
-
-    <section class="section">
-      <div class="card">
-        <h2>Quick Start</h2>
-        <p class="card-subtitle">Call the API directly with cURL or PowerShell. Note: the <code>grape</code> field is currently empty in the source dataset and returned as <code>null</code>.</p>
-        <pre><code id="curl-snippet">curl -H "x-api-key: wk_your_api_key" "http://localhost:3000/wines?region=Napa%20Valley%2C%20California&amp;min_rating=92&amp;limit=5"</code></pre>
-      </div>
-    </section>
-  </main>
-
-  <footer class="container footer">
-    VinoBase Wine API · MIT License · Configure <code>docs/assets/config.js</code> for GitHub Pages deployment.
+    </div>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="assets/config.js"></script>
   <script src="assets/app.js"></script>
 </body>
