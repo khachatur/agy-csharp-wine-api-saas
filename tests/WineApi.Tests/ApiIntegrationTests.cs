@@ -169,6 +169,13 @@ public class ApiIntegrationTests(WineApiFactory factory) : IClassFixture<WineApi
         var roseWine = Assert.Single(unicodeVariety.Items);
         Assert.Equal(3, roseWine.Id);
         Assert.Equal("Pink and Rosé", roseWine.Variety);
+
+        var emptyParams = await GetWithKeyAsync<WineListResponse>(
+            "/wines?region=&variety=&min_rating=&max_rating=&limit=&offset=",
+            apiKey.ApiKey);
+        Assert.Equal(10, emptyParams.Total);
+        Assert.Equal(20, emptyParams.Limit);
+        Assert.Equal(0, emptyParams.Offset);
     }
 
     [Theory]

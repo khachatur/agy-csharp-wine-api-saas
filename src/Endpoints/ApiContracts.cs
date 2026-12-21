@@ -58,10 +58,17 @@ internal static class QueryParameters
 
         if (query.TryGetValue("limit", out var limitValues) && limitValues.Count > 0)
         {
-            if (limitValues.Count != 1
-                || !int.TryParse(limitValues[0], NumberStyles.Integer, CultureInfo.InvariantCulture, out limit)
-                || limit < MinLimit
-                || limit > MaxLimit)
+            if (limitValues.Count != 1)
+            {
+                errorMessage = $"Query parameter 'limit' must be an integer between {MinLimit} and {MaxLimit}.";
+                return false;
+            }
+
+            var rawLimit = limitValues[0]?.Trim();
+            if (!string.IsNullOrEmpty(rawLimit)
+                && (!int.TryParse(rawLimit, NumberStyles.Integer, CultureInfo.InvariantCulture, out limit)
+                    || limit < MinLimit
+                    || limit > MaxLimit))
             {
                 errorMessage = $"Query parameter 'limit' must be an integer between {MinLimit} and {MaxLimit}.";
                 return false;
@@ -70,9 +77,16 @@ internal static class QueryParameters
 
         if (query.TryGetValue("offset", out var offsetValues) && offsetValues.Count > 0)
         {
-            if (offsetValues.Count != 1
-                || !int.TryParse(offsetValues[0], NumberStyles.Integer, CultureInfo.InvariantCulture, out offset)
-                || offset < 0)
+            if (offsetValues.Count != 1)
+            {
+                errorMessage = "Query parameter 'offset' must be a non-negative integer.";
+                return false;
+            }
+
+            var rawOffset = offsetValues[0]?.Trim();
+            if (!string.IsNullOrEmpty(rawOffset)
+                && (!int.TryParse(rawOffset, NumberStyles.Integer, CultureInfo.InvariantCulture, out offset)
+                    || offset < 0))
             {
                 errorMessage = "Query parameter 'offset' must be a non-negative integer.";
                 return false;
@@ -96,8 +110,19 @@ internal static class QueryParameters
             return true;
         }
 
-        if (values.Count != 1
-            || !double.TryParse(values[0], NumberStyles.Float, CultureInfo.InvariantCulture, out var parsed)
+        if (values.Count != 1)
+        {
+            errorMessage = $"Query parameter '{name}' must be a number between 0 and 100.";
+            return false;
+        }
+
+        var rawValue = values[0]?.Trim();
+        if (string.IsNullOrEmpty(rawValue))
+        {
+            return true;
+        }
+
+        if (!double.TryParse(rawValue, NumberStyles.Float, CultureInfo.InvariantCulture, out var parsed)
             || !double.IsFinite(parsed)
             || parsed < 0
             || parsed > 100)
