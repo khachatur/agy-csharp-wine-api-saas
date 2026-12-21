@@ -3,492 +3,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VinoBase API — 32,780+ Wine Ratings for Modern Apps</title>
-  <meta name="description" content="Instant REST API access to 32,780+ expert wine ratings across 404 regions and 8 varieties. SHA-256 API keys, per-tier rate limits, and OpenAPI 3.0.">
+  <title>VinoBase API — 32,780+ Wine Ratings &amp; Live Explorer</title>
+  <meta name="description" content="Production-ready REST API over 32,780+ expert wine ratings across 404 regions and 8 varieties. Instant SHA-256 API keys, per-tier rate limits, OpenAPI 3.0, and a live Wine Explorer.">
+  <meta name="theme-color" content="#160c10">
+  <link rel="canonical" href="https://khachatur.github.io/agy-csharp-wine-api-saas/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="VinoBase API — 32,780+ Wine Ratings for Modern Apps">
+  <meta property="og:description" content="Search, filter, and explore 32,780+ expert wine ratings via a fast C# / .NET REST API with SHA-256 keys and OpenAPI 3.0.">
+  <meta property="og:url" content="https://khachatur.github.io/agy-csharp-wine-api-saas/">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 
-  <!-- Bootstrap 5.3 -->
+  <!-- Bootstrap 5.3 & Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- Bootstrap Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <!-- Google Fonts -->
+  <!-- Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --vb-wine-950: #160c10;
-      --vb-wine-900: #231117;
-      --vb-wine-800: #421220;
-      --vb-wine-700: #6b1a31;
-      --vb-wine-600: #87233f;
-      --vb-wine-100: #f6e7eb;
-      --vb-gold-500: #c59b49;
-      --vb-gold-400: #dfbe78;
-      --vb-gold-100: #fbf3e2;
-      --vb-ivory: #fbf8f4;
-      --vb-surface: #ffffff;
-      --vb-border: #e8dfd7;
-      --vb-text: #1f1719;
-      --vb-muted: #66585c;
-      --vb-radius: 1rem;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background-color: var(--vb-ivory);
-      color: var(--vb-text);
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-
-    .font-display {
-      font-family: "Playfair Display", Georgia, serif;
-    }
-
-    .font-mono {
-      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
-
-    /* Navbar */
-    .vb-navbar {
-      background: rgba(22, 12, 16, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .vb-navbar .nav-link {
-      color: rgba(255, 255, 255, 0.8);
-      font-weight: 500;
-      font-size: 0.93rem;
-      transition: color 0.15s ease;
-    }
-
-    .vb-navbar .nav-link:hover {
-      color: var(--vb-gold-400);
-    }
-
-    /* Buttons */
-    .btn-vb-gold {
-      background: linear-gradient(135deg, #e5c682 0%, #c19442 100%);
-      color: #1c0e12;
-      border: none;
-      font-weight: 700;
-      padding: 0.72rem 1.4rem;
-      border-radius: 0.65rem;
-      box-shadow: 0 8px 24px rgba(197, 155, 73, 0.28);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .btn-vb-gold:hover {
-      background: linear-gradient(135deg, #edd395 0%, #cca14e 100%);
-      color: #160c10;
-      transform: translateY(-1px);
-      box-shadow: 0 12px 28px rgba(197, 155, 73, 0.36);
-    }
-
-    .btn-vb-wine {
-      background: linear-gradient(135deg, var(--vb-wine-600) 0%, var(--vb-wine-800) 100%);
-      color: #fff;
-      border: none;
-      font-weight: 600;
-      padding: 0.72rem 1.4rem;
-      border-radius: 0.65rem;
-      transition: transform 0.15s ease, opacity 0.15s ease;
-    }
-
-    .btn-vb-wine:hover {
-      color: #fff;
-      opacity: 0.94;
-      transform: translateY(-1px);
-    }
-
-    .btn-vb-outline-light {
-      color: #f6efe9;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      font-weight: 600;
-      padding: 0.72rem 1.35rem;
-      border-radius: 0.65rem;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .btn-vb-outline-light:hover {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: var(--vb-gold-400);
-      color: #fff;
-    }
-
-    /* Hero */
-    .vb-hero {
-      position: relative;
-      background:
-        radial-gradient(circle at 80% 20%, rgba(135, 35, 63, 0.45) 0%, transparent 48%),
-        radial-gradient(circle at 12% 85%, rgba(197, 155, 73, 0.18) 0%, transparent 42%),
-        linear-gradient(160deg, var(--vb-wine-950) 0%, var(--vb-wine-900) 58%, #2e111b 100%);
-      color: #fff;
-      padding: 5.5rem 0 4.5rem;
-      border-bottom: 1px solid rgba(223, 190, 120, 0.18);
-    }
-
-    .vb-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.35rem 0.85rem;
-      border-radius: 999px;
-      background: rgba(223, 190, 120, 0.12);
-      border: 1px solid rgba(223, 190, 120, 0.3);
-      color: var(--vb-gold-400);
-      font-size: 0.82rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-    }
-
-    .vb-hero-title {
-      font-size: clamp(2.4rem, 4.6vw, 3.65rem);
-      line-height: 1.1;
-      letter-spacing: -0.02em;
-    }
-
-    .vb-hero-title .accent {
-      color: var(--vb-gold-400);
-    }
-
-    .vb-hero-sub {
-      color: rgba(246, 239, 233, 0.8);
-      font-size: 1.12rem;
-      max-width: 54ch;
-    }
-
-    .vb-trust-note {
-      color: rgba(246, 239, 233, 0.68);
-      font-size: 0.88rem;
-    }
-
-    /* Code preview window */
-    .vb-code-window {
-      background: #140b0e;
-      border: 1px solid rgba(223, 190, 120, 0.22);
-      border-radius: var(--vb-radius);
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.42);
-      overflow: hidden;
-    }
-
-    .vb-code-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.75rem 1rem;
-      background: rgba(255, 255, 255, 0.04);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 0.8rem;
-      color: rgba(255, 255, 255, 0.7);
-    }
-
-    .vb-dots {
-      display: inline-flex;
-      gap: 0.4rem;
-    }
-
-    .vb-dots span {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.2);
-    }
-
-    .vb-dots span:nth-child(1) { background: #e06c75; }
-    .vb-dots span:nth-child(2) { background: #e5c07b; }
-    .vb-dots span:nth-child(3) { background: #98c379; }
-
-    .vb-code-body {
-      margin: 0;
-      padding: 1.15rem 1.25rem;
-      font-size: 0.82rem;
-      line-height: 1.65;
-      color: #f3eae6;
-      overflow-x: auto;
-    }
-
-    .tok-key { color: #e5c682; }
-    .tok-str { color: #9ed49a; }
-    .tok-num { color: #f09d78; }
-    .tok-cmd { color: #8ecae6; }
-    .tok-dim { color: #9a8589; }
-
-    /* Stats strip */
-    .vb-stats-bar {
-      margin-top: -2rem;
-      position: relative;
-      z-index: 2;
-    }
-
-    .vb-stats-card {
-      background: var(--vb-surface);
-      border: 1px solid var(--vb-border);
-      border-radius: var(--vb-radius);
-      box-shadow: 0 12px 36px rgba(31, 23, 25, 0.08);
-      padding: 1.5rem;
-    }
-
-    .vb-stat-value {
-      font-size: 1.85rem;
-      font-weight: 800;
-      color: var(--vb-wine-700);
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-    }
-
-    .vb-stat-label {
-      color: var(--vb-muted);
-      font-size: 0.86rem;
-      font-weight: 500;
-    }
-
-    /* Section helpers */
-    .vb-section {
-      padding: 5rem 0;
-    }
-
-    .vb-section-tag {
-      color: var(--vb-wine-700);
-      font-weight: 700;
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-
-    .vb-section-title {
-      font-size: clamp(1.85rem, 3.2vw, 2.5rem);
-      color: var(--vb-text);
-      letter-spacing: -0.02em;
-    }
-
-    .vb-feature-card {
-      background: var(--vb-surface);
-      border: 1px solid var(--vb-border);
-      border-radius: var(--vb-radius);
-      padding: 1.65rem;
-      height: 100%;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-    }
-
-    .vb-feature-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 14px 30px rgba(31, 23, 25, 0.07);
-      border-color: #d7c3b8;
-    }
-
-    .vb-icon-box {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
-      background: var(--vb-wine-100);
-      color: var(--vb-wine-700);
-      display: grid;
-      place-items: center;
-      font-size: 1.25rem;
-      margin-bottom: 1rem;
-    }
-
-    /* Endpoints table */
-    .vb-endpoint-card {
-      background: var(--vb-surface);
-      border: 1px solid var(--vb-border);
-      border-radius: var(--vb-radius);
-      overflow: hidden;
-      box-shadow: 0 10px 30px rgba(31, 23, 25, 0.05);
-    }
-
-    .vb-method {
-      display: inline-block;
-      min-width: 58px;
-      text-align: center;
-      font-weight: 700;
-      font-size: 0.72rem;
-      letter-spacing: 0.04em;
-      padding: 0.25rem 0.55rem;
-      border-radius: 0.4rem;
-    }
-
-    .vb-method-get {
-      background: #e6f4ec;
-      color: #166534;
-    }
-
-    .vb-method-post {
-      background: var(--vb-gold-100);
-      color: #854d0e;
-    }
-
-    .vb-auth-yes {
-      background: var(--vb-wine-100);
-      color: var(--vb-wine-700);
-      font-weight: 600;
-    }
-
-    .vb-auth-no {
-      background: #eef2f6;
-      color: #334155;
-      font-weight: 600;
-    }
-
-    .table-vb > :not(caption) > * > * {
-      padding: 0.95rem 1.15rem;
-      vertical-align: middle;
-      border-color: var(--vb-border);
-    }
-
-    .table-vb thead th {
-      background: #f5efe9;
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--vb-muted);
-      font-weight: 700;
-    }
-
-    /* Tabs */
-    .vb-pills .nav-link {
-      color: rgba(255, 255, 255, 0.72);
-      border-radius: 0.45rem;
-      padding: 0.32rem 0.85rem;
-      font-size: 0.82rem;
-      font-weight: 600;
-    }
-
-    .vb-pills .nav-link.active {
-      background: var(--vb-gold-500);
-      color: #1a0d11;
-    }
-
-    /* Security dark band */
-    .vb-dark-band {
-      background: linear-gradient(155deg, var(--vb-wine-950) 0%, #2a1019 100%);
-      color: #f6efe9;
-      border-top: 1px solid rgba(223, 190, 120, 0.14);
-      border-bottom: 1px solid rgba(223, 190, 120, 0.14);
-    }
-
-    /* Pricing */
-    .vb-pricing-card {
-      background: var(--vb-surface);
-      border: 1px solid var(--vb-border);
-      border-radius: 1.25rem;
-      padding: 2.15rem;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .vb-pricing-card.featured {
-      background: linear-gradient(175deg, #271018 0%, #180c10 100%);
-      border: 2px solid var(--vb-gold-500);
-      color: #fff;
-      box-shadow: 0 22px 50px rgba(38, 12, 20, 0.24);
-    }
-
-    .vb-price {
-      font-size: 2.65rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.05;
-    }
-
-    .vb-check-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.65rem;
-      margin-bottom: 0.7rem;
-      font-size: 0.95rem;
-    }
-
-    .vb-check-list i {
-      color: var(--vb-gold-500);
-      margin-top: 0.18rem;
-      flex-shrink: 0;
-    }
-
-    /* Signup Card */
-    .vb-signup-card {
-      background: var(--vb-surface);
-      border: 1px solid var(--vb-border);
-      border-radius: 1.25rem;
-      box-shadow: 0 18px 46px rgba(31, 23, 25, 0.08);
-      padding: 2rem;
-    }
-
-    .vb-form-control:focus {
-      border-color: var(--vb-wine-600);
-      box-shadow: 0 0 0 0.2rem rgba(135, 35, 63, 0.14);
-    }
-
-    /* FAQ */
-    .vb-accordion .accordion-item {
-      background: var(--vb-surface);
-      border: 1px solid var(--vb-border);
-      border-radius: 0.85rem !important;
-      margin-bottom: 0.85rem;
-      overflow: hidden;
-    }
-
-    .vb-accordion .accordion-button {
-      font-weight: 600;
-      color: var(--vb-text);
-      background: var(--vb-surface);
-      padding: 1.15rem 1.25rem;
-    }
-
-    .vb-accordion .accordion-button:not(.collapsed) {
-      color: var(--vb-wine-700);
-      background: #faf3f5;
-      box-shadow: none;
-    }
-
-    .vb-accordion .accordion-button:focus {
-      box-shadow: none;
-      border-color: var(--vb-border);
-    }
-
-    /* CTA banner */
-    .vb-cta-banner {
-      background:
-        radial-gradient(circle at 85% 50%, rgba(223, 190, 120, 0.22) 0%, transparent 45%),
-        linear-gradient(135deg, var(--vb-wine-800) 0%, var(--vb-wine-950) 100%);
-      border-radius: 1.5rem;
-      color: #fff;
-      padding: 3.5rem 2rem;
-    }
-
-    /* Footer */
-    .vb-footer {
-      background: var(--vb-wine-950);
-      color: rgba(246, 239, 233, 0.72);
-      padding: 3rem 0 2.5rem;
-      font-size: 0.9rem;
-    }
-
-    .vb-footer a {
-      color: rgba(246, 239, 233, 0.78);
-      text-decoration: none;
-    }
-
-    .vb-footer a:hover {
-      color: var(--vb-gold-400);
-    }
-  </style>
+  <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
 
   <!-- Navbar -->
   <nav class="navbar navbar-expand-lg navbar-dark vb-navbar sticky-top py-3">
     <div class="container">
-      <a class="navbar-brand d-flex align-items-center" href="#top">
+      <a class="navbar-brand d-flex align-items-center" href="#top" aria-label="VinoBase Home">
         <img src="assets/logo.svg" alt="VinoBase" height="36">
       </a>
       <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
@@ -496,14 +36,19 @@
       </button>
       <div class="collapse navbar-collapse" id="mainNav">
         <ul class="navbar-nav mx-auto gap-lg-3 my-3 my-lg-0">
-          <li class="nav-item"><a class="nav-link" href="#features">Why VinoBase</a></li>
+          <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+          <li class="nav-item"><a class="nav-link" href="#explorer">Live Explorer</a></li>
           <li class="nav-item"><a class="nav-link" href="#endpoints">Endpoints</a></li>
           <li class="nav-item"><a class="nav-link" href="#quickstart">Quick Start</a></li>
           <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li>
           <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
         </ul>
-        <div class="d-flex gap-2">
-          <a href="#signup" class="btn btn-vb-gold btn-sm px-3 py-2">Get Free API Key</a>
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+          <span id="health-badge" class="vb-status-pill" aria-live="polite">
+            <span class="vb-status-dot" aria-hidden="true"></span>
+            <span id="health-label">Checking API…</span>
+          </span>
+          <a href="#signup" class="btn btn-vb-gold btn-sm px-3 py-2">Get Free Key</a>
         </div>
       </div>
     </div>
@@ -515,37 +60,35 @@
       <div class="row align-items-center g-5">
         <div class="col-lg-6">
           <span class="vb-eyebrow mb-3">
-            <i class="bi bi-stars"></i> Production-ready C# REST API · OpenAPI 3.0
+            <i class="bi bi-stars" aria-hidden="true"></i> C# / .NET 10 REST API · OpenAPI 3.0.3
           </span>
           <h1 class="vb-hero-title font-display fw-bold mb-3">
             Power Your App With <span class="accent">32,780+ Expert</span> Wine Ratings
           </h1>
           <p class="vb-hero-sub mb-4">
-            Ship wine discovery, search, pairing, and regional filtering in minutes—without scraping messy spreadsheets or maintaining your own catalog pipeline.
+            Ship wine discovery, full-text tasting search, and regional filters in minutes—backed by EF Core, SQL Server, SHA-256 hashed API keys, and a live interactive explorer.
           </p>
           <div class="d-flex flex-wrap gap-3 mb-4">
             <a href="#signup" class="btn btn-vb-gold">
-              Start Free — 30 req/min <i class="bi bi-arrow-right ms-1"></i>
+              Start Free — 30 req/min <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
             </a>
-            <a href="#endpoints" class="btn btn-vb-outline-light">
-              View All 8 Endpoints
+            <a href="#explorer" class="btn btn-vb-outline-light">
+              <i class="bi bi-search me-1" aria-hidden="true"></i> Open Live Explorer
             </a>
           </div>
           <div class="vb-trust-note d-flex flex-wrap gap-3">
-            <span><i class="bi bi-shield-check text-warning me-1"></i> SHA-256 hashed keys</span>
-            <span><i class="bi bi-lightning-charge text-warning me-1"></i> Instant provisioning</span>
-            <span><i class="bi bi-file-earmark-code text-warning me-1"></i> Zero credit card required</span>
+            <span><i class="bi bi-shield-check text-warning me-1" aria-hidden="true"></i> SHA-256 hashed keys</span>
+            <span><i class="bi bi-lightning-charge text-warning me-1" aria-hidden="true"></i> Instant provisioning</span>
+            <span><i class="bi bi-file-earmark-code text-warning me-1" aria-hidden="true"></i> No credit card required</span>
           </div>
         </div>
 
         <div class="col-lg-6">
           <div class="vb-code-window">
             <div class="vb-code-header">
-              <div class="vb-dots" aria-hidden="true">
-                <span></span><span></span><span></span>
-              </div>
-              <span class="font-mono">GET /wines?region=Ribera%20del%20Duero%2C%20Spain&amp;min_rating=92</span>
-              <span class="badge bg-success-subtle text-success-emphasis">200 OK</span>
+              <div class="vb-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span class="font-mono text-truncate">GET /wines?region=Ribera%20del%20Duero%2C%20Spain&amp;min_rating=92</span>
+              <span class="badge bg-success-subtle text-success-emphasis flex-shrink-0">200 OK</span>
             </div>
             <pre class="vb-code-body font-mono"><code>{
   <span class="tok-key">"items"</span>: [
@@ -578,8 +121,8 @@
     </div>
   </header>
 
-  <!-- Metrics Bar -->
-  <section class="vb-stats-bar">
+  <!-- Stats Strip -->
+  <section class="vb-stats-bar" aria-label="Catalog statistics">
     <div class="container">
       <div class="vb-stats-card">
         <div class="row g-4 text-center">
@@ -593,7 +136,7 @@
           </div>
           <div class="col-6 col-md-3">
             <div class="vb-stat-value">85–99</div>
-            <div class="vb-stat-label">Verified Score Range</div>
+            <div class="vb-stat-label">Verified Score Scale</div>
           </div>
           <div class="col-6 col-md-3">
             <div class="vb-stat-value">8</div>
@@ -604,7 +147,7 @@
     </div>
   </section>
 
-  <!-- Value Props / Features -->
+  <!-- Features -->
   <section id="features" class="vb-section">
     <div class="container">
       <div class="row justify-content-center text-center mb-5">
@@ -614,7 +157,7 @@
             Everything You Need to Launch Wine Features Today
           </h2>
           <p class="text-muted mb-0">
-            Stop spending weeks cleaning CSVs or writing boilerplate auth. Plug into a clean, predictable JSON contract built on ASP.NET Core, EF Core, and SQL Server.
+            Stop spending weeks cleaning CSV datasets or building auth plumbing. Integrate with a crisp JSON contract built on ASP.NET Core Minimal APIs, EF Core, and SQL Server.
           </p>
         </div>
       </div>
@@ -622,7 +165,7 @@
       <div class="row g-4 mb-5">
         <div class="col-md-6 col-lg-4">
           <div class="vb-feature-card">
-            <div class="vb-icon-box"><i class="bi bi-funnel-fill"></i></div>
+            <div class="vb-icon-box"><i class="bi bi-funnel-fill" aria-hidden="true"></i></div>
             <h3 class="h5 fw-bold mb-2">Precision Filtering &amp; Pagination</h3>
             <p class="text-muted mb-0">
               Slice 32,780+ wines by <code>region</code>, <code>variety</code>, <code>min_rating</code>, and <code>max_rating</code> with predictable <code>limit</code> and <code>offset</code> pagination.
@@ -631,58 +174,57 @@
         </div>
         <div class="col-md-6 col-lg-4">
           <div class="vb-feature-card">
-            <div class="vb-icon-box"><i class="bi bi-search"></i></div>
+            <div class="vb-icon-box"><i class="bi bi-search" aria-hidden="true"></i></div>
             <h3 class="h5 fw-bold mb-2">Full-Text Tasting Search</h3>
             <p class="text-muted mb-0">
-              Query across wine names, regions, varieties, and rich tasting notes—complete with UTF-8 / Unicode support for terms like <em>Pink and Rosé</em> or <em>crème</em>.
+              Search across wine names, regions, varieties, and rich tasting notes with full Unicode support for terms like <em>Pink and Rosé</em> or <em>crème</em>.
             </p>
           </div>
         </div>
         <div class="col-md-6 col-lg-4">
           <div class="vb-feature-card">
-            <div class="vb-icon-box"><i class="bi bi-shield-lock-fill"></i></div>
-            <h3 class="h5 fw-bold mb-2">Hashed-at-Rest API Keys</h3>
+            <div class="vb-icon-box"><i class="bi bi-shield-lock-fill" aria-hidden="true"></i></div>
+            <h3 class="h5 fw-bold mb-2">SHA-256 Hashed API Keys</h3>
             <p class="text-muted mb-0">
-              Every <code>wk_...</code> key is generated with CSPRNG entropy, stored strictly as a SHA-256 hash in SQL Server, and displayed only once at signup.
+              Every <code>wk_...</code> key is cryptographically generated, stored strictly as a SHA-256 hash in SQL Server, and returned only once at signup.
             </p>
           </div>
         </div>
         <div class="col-md-6 col-lg-4">
           <div class="vb-feature-card">
-            <div class="vb-icon-box"><i class="bi bi-speedometer2"></i></div>
-            <h3 class="h5 fw-bold mb-2">Fair Per-Tier Rate Limiting</h3>
+            <div class="vb-icon-box"><i class="bi bi-speedometer2" aria-hidden="true"></i></div>
+            <h3 class="h5 fw-bold mb-2">Per-Tier Rate Limiting</h3>
             <p class="text-muted mb-0">
-              Built-in protection at <strong>30 req/min</strong> (Free) and <strong>300 req/min</strong> (Pro), returning standard <code>429</code> responses with <code>Retry-After</code> headers.
+              Fair fixed-window quotas at <strong>30 req/min</strong> (Free) and <strong>300 req/min</strong> (Pro), returning <code>429</code> with standard <code>Retry-After</code> headers.
             </p>
           </div>
         </div>
         <div class="col-md-6 col-lg-4">
           <div class="vb-feature-card">
-            <div class="vb-icon-box"><i class="bi bi-diagram-3-fill"></i></div>
+            <div class="vb-icon-box"><i class="bi bi-diagram-3-fill" aria-hidden="true"></i></div>
             <h3 class="h5 fw-bold mb-2">OpenAPI 3.0.3 Contract</h3>
             <p class="text-muted mb-0">
-              Fetch the live specification straight from <code>GET /openapi.yaml</code> to generate typed SDKs, Postman collections, or automated contract tests.
+              Fetch the live specification straight from <code>GET /openapi.yaml</code> to generate typed SDKs, Postman collections, or contract tests.
             </p>
           </div>
         </div>
         <div class="col-md-6 col-lg-4">
           <div class="vb-feature-card">
-            <div class="vb-icon-box"><i class="bi bi-box-seam-fill"></i></div>
-            <h3 class="h5 fw-bold mb-2">CORS &amp; Docker Ready</h3>
+            <div class="vb-icon-box"><i class="bi bi-box-seam-fill" aria-hidden="true"></i></div>
+            <h3 class="h5 fw-bold mb-2">Docker &amp; CI/CD Verified</h3>
             <p class="text-muted mb-0">
-              Preconfigured CORS for <code>http://localhost:8000</code> and GitHub Pages origins, plus a minimal non-root multi-stage container with built-in healthcheck.
+              Non-root multi-stage container with built-in <code>healthcheck</code> subcommand, verified end-to-end against SQL Server 2022 in GitHub Actions.
             </p>
           </div>
         </div>
       </div>
 
-      <!-- Data snapshot row -->
       <div class="row align-items-center g-4">
         <div class="col-lg-6">
           <img src="assets/wine-data-visual.svg" alt="Wine rating distribution snapshot from 85 to 99" class="img-fluid rounded-4 shadow-sm w-100">
         </div>
         <div class="col-lg-6">
-          <div class="vb-section-tag mb-2">Data Built For Real Products</div>
+          <div class="vb-section-tag mb-2">Rich Appellation Coverage</div>
           <h3 class="h2 font-display fw-bold mb-3">From Wine Shops to Sommelier Assistants</h3>
           <p class="text-muted mb-4">
             Every record includes wine name, region, variety, numeric score, and tasting notes across iconic appellations like <strong>Napa Valley</strong> (2,948 wines), <strong>Sonoma County</strong>, <strong>Columbia Valley</strong>, <strong>Willamette Valley</strong>, <strong>Chateauneuf-du-Pape</strong>, <strong>Tuscany</strong>, and <strong>Ribera del Duero</strong>.
@@ -706,20 +248,187 @@
     </div>
   </section>
 
-  <!-- API Endpoints Documentation -->
-  <section id="endpoints" class="vb-section bg-white border-top border-bottom">
+  <!-- Live Interactive Wine Explorer -->
+  <section id="explorer" class="vb-section bg-white border-top border-bottom">
+    <div class="container">
+      <div class="row align-items-end justify-content-between g-3 mb-4">
+        <div class="col-lg-7">
+          <div class="vb-section-tag mb-2">Interactive Sandbox</div>
+          <h2 class="vb-section-title font-display fw-bold mb-2">Live Wine Explorer</h2>
+          <p class="text-muted mb-0">
+            Connected to <code class="font-mono text-dark" data-api-base>http://localhost:3000</code> · Test search, region filtering, pagination, and inspect real JSON responses.
+          </p>
+        </div>
+        <div class="col-lg-auto d-flex gap-2 flex-wrap">
+          <button class="btn btn-outline-secondary btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#serverSettings" aria-expanded="false" aria-controls="serverSettings">
+            <i class="bi bi-sliders me-1" aria-hidden="true"></i>API Server
+          </button>
+          <a data-openapi-link href="http://localhost:3000/openapi.yaml" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-sm fw-semibold">
+            <i class="bi bi-file-earmark-text me-1" aria-hidden="true"></i>openapi.yaml
+          </a>
+        </div>
+      </div>
+
+      <!-- Collapsible API Server Override (handy for Cloudflare Tunnel / hosted APIs) -->
+      <div id="serverSettings" class="collapse mb-3">
+        <div class="vb-server-settings">
+          <div class="row g-2 align-items-end">
+            <div class="col-md-8">
+              <label for="server-url-input" class="form-label fw-semibold small mb-1">
+                API Base URL <span class="text-muted fw-normal">(also supports <code>?api=https://…</code> query param)</span>
+              </label>
+              <input id="server-url-input" type="url" class="form-control vb-form-control font-mono form-control-sm" placeholder="https://your-tunnel.trycloudflare.com">
+            </div>
+            <div class="col-md-4 d-flex gap-2">
+              <button id="save-server-btn" type="button" class="btn btn-vb-wine btn-sm flex-grow-1 py-2">Connect</button>
+              <button id="reset-server-btn" type="button" class="btn btn-outline-secondary btn-sm py-2">Reset</button>
+            </div>
+          </div>
+          <div id="server-message" class="alert d-none mt-2 mb-0 small" role="status"></div>
+        </div>
+      </div>
+
+      <div class="vb-explorer-shell">
+        <!-- API key toolbar -->
+        <div class="vb-explorer-toolbar">
+          <div class="row g-2 align-items-end">
+            <div class="col-lg-8">
+              <label for="api-key-input" class="form-label fw-semibold small mb-1">
+                <span>API key (<code>x-api-key</code>)</span>
+              </label>
+              <div class="input-group">
+                <input id="api-key-input" type="password" class="form-control vb-form-control font-mono" placeholder="wk_..." autocomplete="off">
+                <button id="toggle-key-visibility" class="btn btn-outline-secondary bg-white" type="button" aria-label="Show API key">Show</button>
+              </div>
+            </div>
+            <div class="col-lg-4 d-flex gap-2">
+              <button id="use-key-btn" class="btn btn-vb-wine flex-grow-1" type="button">Use Key</button>
+              <button id="clear-key-btn" class="btn btn-outline-secondary bg-white" type="button">Clear</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="vb-explorer-body">
+          <!-- Filters -->
+          <form id="filter-form" class="row g-3 align-items-end mb-3">
+            <div class="col-md-6 col-lg-3">
+              <label for="search-input" class="form-label fw-semibold small mb-1">Search keyword</label>
+              <input id="search-input" type="search" class="form-control vb-form-control" placeholder="e.g. Cabernet, crème, Ribera">
+            </div>
+            <div class="col-md-6 col-lg-3">
+              <label for="region-select" class="form-label fw-semibold small mb-1">Region</label>
+              <select id="region-select" class="form-select vb-form-control">
+                <option value="">All regions (404)</option>
+              </select>
+            </div>
+            <div class="col-md-6 col-lg-2">
+              <label for="variety-select" class="form-label fw-semibold small mb-1">Variety</label>
+              <select id="variety-select" class="form-select vb-form-control">
+                <option value="">All varieties</option>
+              </select>
+            </div>
+            <div class="col-6 col-md-3 col-lg-1">
+              <label for="min-rating-input" class="form-label fw-semibold small mb-1">Min</label>
+              <input id="min-rating-input" type="number" min="0" max="100" step="1" class="form-control vb-form-control" placeholder="85">
+            </div>
+            <div class="col-6 col-md-3 col-lg-1">
+              <label for="max-rating-input" class="form-label fw-semibold small mb-1">Max</label>
+              <input id="max-rating-input" type="number" min="0" max="100" step="1" class="form-control vb-form-control" placeholder="99">
+            </div>
+            <div class="col-md-4 col-lg-2">
+              <label for="limit-select" class="form-label fw-semibold small mb-1">Per page</label>
+              <select id="limit-select" class="form-select vb-form-control">
+                <option value="12" selected>12</option>
+                <option value="24">24</option>
+                <option value="50">50</option>
+              </select>
+            </div>
+            <div class="col-12 d-flex flex-wrap gap-2 align-items-center">
+              <button id="query-btn" class="btn btn-vb-wine" type="submit">
+                <i class="bi bi-play-fill me-1" aria-hidden="true"></i>Query Wines
+              </button>
+              <button id="reset-filters-btn" class="btn btn-outline-secondary" type="button">Reset</button>
+              <span id="search-mode-note" class="badge bg-warning-subtle text-warning-emphasis d-none py-2 px-3">
+                <i class="bi bi-info-circle me-1" aria-hidden="true"></i>Using <code>/wines/search?q=</code> across name, grape, region, variety &amp; notes
+              </span>
+            </div>
+          </form>
+
+          <!-- Alert -->
+          <div id="explorer-alert" class="alert d-none mb-3 small" role="status" aria-live="polite"></div>
+
+          <!-- Request Inspector Bar -->
+          <div id="request-bar" class="vb-request-bar font-mono d-none mb-3">
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+              <span id="request-method" class="badge bg-success text-white">GET</span>
+              <span id="request-url" class="req-url">/wines</span>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <span id="request-status" class="badge bg-success-subtle text-success-emphasis">200</span>
+              <span id="request-time" class="text-white-50">—</span>
+            </div>
+          </div>
+
+          <!-- Summary & View Toggle -->
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+            <span id="results-summary" class="text-muted small fw-medium"></span>
+            <div class="btn-group btn-group-sm" role="group" aria-label="Results view mode">
+              <button id="view-cards-btn" type="button" class="btn btn-outline-secondary active">
+                <i class="bi bi-grid-3x2-gap me-1" aria-hidden="true"></i>Cards
+              </button>
+              <button id="view-json-btn" type="button" class="btn btn-outline-secondary">
+                <i class="bi bi-braces me-1" aria-hidden="true"></i>Raw JSON
+              </button>
+            </div>
+          </div>
+
+          <!-- Empty State -->
+          <div id="explorer-empty-state" class="vb-empty-state">
+            <i class="bi bi-key text-secondary fs-2 d-block mb-2" aria-hidden="true"></i>
+            <h3 class="h6 fw-bold mb-1">Connect an API Key to Explore 32,780+ Wines</h3>
+            <p class="text-muted small mb-3 mx-auto" style="max-width: 48ch;">
+              Generate a free <code>wk_...</code> key below (or paste an existing one above) to search, filter by region or rating, and inspect live JSON responses.
+            </p>
+            <a href="#signup" class="btn btn-vb-wine btn-sm px-3">Generate Free API Key</a>
+          </div>
+
+          <!-- Wine Grid -->
+          <div id="wine-grid" class="row g-3 d-none"></div>
+
+          <!-- Raw JSON Output -->
+          <div id="raw-json-wrap" class="d-none">
+            <pre id="raw-json-output" class="vb-raw-json font-mono"></pre>
+          </div>
+
+          <!-- Pagination -->
+          <div id="pagination" class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-4 pt-3 border-top d-none">
+            <button id="prev-page-btn" class="btn btn-outline-secondary btn-sm px-3" type="button">
+              <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Previous
+            </button>
+            <span id="page-info" class="text-muted small fw-medium"></span>
+            <button id="next-page-btn" class="btn btn-outline-secondary btn-sm px-3" type="button">
+              Next<i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- API Reference -->
+  <section id="endpoints" class="vb-section">
     <div class="container">
       <div class="row align-items-end justify-content-between g-3 mb-4">
         <div class="col-lg-7">
           <div class="vb-section-tag mb-2">API Reference</div>
           <h2 class="vb-section-title font-display fw-bold mb-2">Clean, Predictable REST Endpoints</h2>
           <p class="text-muted mb-0">
-            Base URL: <code class="font-mono text-dark">http://localhost:3000</code> · Pass your API key in the <code class="font-mono text-dark">x-api-key</code> HTTP header for protected routes.
+            Base URL: <code class="font-mono text-dark" data-api-base>http://localhost:3000</code> · Pass your key in the <code class="font-mono text-dark">x-api-key</code> header for protected endpoints.
           </p>
         </div>
         <div class="col-lg-auto">
-          <a href="http://localhost:3000/openapi.yaml" target="_blank" rel="noopener" class="btn btn-outline-dark btn-sm px-3 py-2 fw-semibold">
-            <i class="bi bi-file-earmark-text me-1"></i> Open openapi.yaml
+          <a data-openapi-link href="http://localhost:3000/openapi.yaml" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-sm px-3 py-2 fw-semibold">
+            <i class="bi bi-file-earmark-text me-1" aria-hidden="true"></i>Open openapi.yaml
           </a>
         </div>
       </div>
@@ -770,7 +479,7 @@
                 <td><span class="vb-method vb-method-get">GET</span></td>
                 <td><code class="font-mono">/wines/region/{region}</code></td>
                 <td><span class="badge rounded-pill vb-auth-yes">Yes</span></td>
-                <td class="text-muted small">Paginated list of wines for a specific region (URL-encoded supported)</td>
+                <td class="text-muted small">Paginated wines for a specific region (URL-encoded supported)</td>
               </tr>
               <tr>
                 <td><span class="vb-method vb-method-get">GET</span></td>
@@ -790,13 +499,13 @@
       </div>
 
       <div class="alert alert-light border mt-3 mb-0 small text-muted d-flex align-items-center gap-2">
-        <i class="bi bi-info-circle-fill text-secondary"></i>
+        <i class="bi bi-info-circle-fill text-secondary flex-shrink-0" aria-hidden="true"></i>
         <span><strong>Dataset note:</strong> The <code>grape</code> field is nullable and currently empty in the source dataset (<code>null</code> in JSON responses). Empty query parameters such as <code>?limit=&amp;offset=</code> safely fall back to defaults (<code>limit=20</code>, <code>offset=0</code>).</span>
       </div>
     </div>
   </section>
 
-  <!-- Quick Start Code Examples -->
+  <!-- Quick Start -->
   <section id="quickstart" class="vb-section vb-dark-band">
     <div class="container">
       <div class="row align-items-center g-5">
@@ -804,12 +513,12 @@
           <div class="text-warning fw-bold text-uppercase small mb-2" style="letter-spacing: 0.08em;">Developer Experience</div>
           <h2 class="font-display fw-bold display-6 mb-3">From Zero to First Wine Query in 30 Seconds</h2>
           <p class="opacity-75 mb-4">
-            Standard JSON responses, parameterized EF Core queries, explicit error codes (<code>400</code>, <code>401</code>, <code>409</code>, <code>429</code>), and CORS headers ready for browser apps.
+            Snippets automatically use your active API server URL and API key. Predictable errors (<code>400</code>, <code>401</code>, <code>409</code>, <code>429</code>) and CORS headers ready for browser apps.
           </p>
           <ul class="list-unstyled vb-check-list mb-0">
-            <li><i class="bi bi-check-circle-fill"></i><span><strong>Step 1:</strong> Call <code>POST /signup</code> with your email.</span></li>
-            <li><i class="bi bi-check-circle-fill"></i><span><strong>Step 2:</strong> Store your one-time <code>wk_...</code> API key securely.</span></li>
-            <li><i class="bi bi-check-circle-fill"></i><span><strong>Step 3:</strong> Pass <code>x-api-key</code> to query wines, regions, and varieties.</span></li>
+            <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span><strong>Step 1:</strong> Call <code>POST /signup</code> with your email.</span></li>
+            <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span><strong>Step 2:</strong> Save your one-time <code>wk_...</code> key securely.</span></li>
+            <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span><strong>Step 3:</strong> Pass <code>x-api-key</code> to query wines, regions, and varieties.</span></li>
           </ul>
         </div>
 
@@ -827,51 +536,17 @@
                   <button class="nav-link" id="js-tab" data-bs-toggle="pill" data-bs-target="#js-pane" type="button" role="tab">JavaScript</button>
                 </li>
               </ul>
-              <button id="copy-snippet-btn" class="btn btn-sm btn-outline-light py-1 px-2 font-mono" type="button">
-                <i class="bi bi-clipboard me-1"></i>Copy
-              </button>
+              <button id="copy-snippet-btn" class="btn btn-sm btn-outline-light py-1 px-2 font-mono" type="button">Copy</button>
             </div>
             <div class="tab-content">
               <div class="tab-pane fade show active" id="curl-pane" role="tabpanel">
-                <pre class="vb-code-body font-mono" id="code-curl"><code><span class="tok-dim"># 1. Sign up and get your API key (shown once)</span>
-<span class="tok-cmd">curl</span> -X POST http://localhost:3000/signup \
-  -H <span class="tok-str">"Content-Type: application/json"</span> \
-  -d <span class="tok-str">'{"email":"you@example.com","tier":"free"}'</span>
-
-<span class="tok-dim"># 2. Filter top-rated wines in Napa Valley</span>
-<span class="tok-cmd">curl</span> -H <span class="tok-str">"x-api-key: wk_YOUR_API_KEY"</span> \
-  <span class="tok-str">"http://localhost:3000/wines?region=Napa%20Valley%2C%20California&amp;min_rating=95&amp;limit=5"</span>
-
-<span class="tok-dim"># 3. Search tasting notes (supports Unicode)</span>
-<span class="tok-cmd">curl</span> -H <span class="tok-str">"x-api-key: wk_YOUR_API_KEY"</span> \
-  <span class="tok-str">"http://localhost:3000/wines/search?q=cherry&amp;limit=5"</span></code></pre>
+                <pre class="vb-code-body font-mono" id="code-curl"></pre>
               </div>
               <div class="tab-pane fade" id="ps-pane" role="tabpanel">
-                <pre class="vb-code-body font-mono" id="code-ps"><code><span class="tok-dim"># 1. Sign up (billing is mocked)</span>
-$signup = Invoke-RestMethod -Method Post -Uri <span class="tok-str">"http://localhost:3000/signup"</span> `
-  -ContentType <span class="tok-str">"application/json"</span> -Body <span class="tok-str">'{"email":"you@example.com"}'</span>
-
-<span class="tok-dim"># 2. Call protected endpoints with x-api-key</span>
-$headers = @{ <span class="tok-str">"x-api-key"</span> = $signup.api_key }
-Invoke-RestMethod -Uri <span class="tok-str">"http://localhost:3000/wines/search?q=Bourbon"</span> -Headers $headers
-Invoke-RestMethod -Uri <span class="tok-str">"http://localhost:3000/regions"</span> -Headers $headers
-Invoke-RestMethod -Uri <span class="tok-str">"http://localhost:3000/varieties"</span> -Headers $headers</code></pre>
+                <pre class="vb-code-body font-mono" id="code-ps"></pre>
               </div>
               <div class="tab-pane fade" id="js-pane" role="tabpanel">
-                <pre class="vb-code-body font-mono" id="code-js"><code><span class="tok-dim">// Works directly from localhost:8000 or GitHub Pages</span>
-<span class="tok-cmd">const</span> res = <span class="tok-cmd">await</span> fetch(
-  <span class="tok-str">"http://localhost:3000/wines/region/Ribera%20del%20Duero%2C%20Spain?limit=10"</span>,
-  {
-    headers: { <span class="tok-str">"x-api-key"</span>: <span class="tok-str">"wk_YOUR_API_KEY"</span> }
-  }
-);
-
-<span class="tok-cmd">if</span> (res.status === <span class="tok-num">429</span>) {
-  console.warn(<span class="tok-str">`Retry in ${res.headers.get("Retry-After")}s`</span>);
-} <span class="tok-cmd">else</span> {
-  <span class="tok-cmd">const</span> data = <span class="tok-cmd">await</span> res.json();
-  console.log(data.total, data.items);
-}</code></pre>
+                <pre class="vb-code-body font-mono" id="code-js"></pre>
               </div>
             </div>
           </div>
@@ -906,11 +581,11 @@ Invoke-RestMethod -Uri <span class="tok-str">"http://localhost:3000/varieties"</
             </div>
             <p class="text-muted mb-4">Ideal for prototyping, hackathons, and personal wine apps.</p>
             <ul class="list-unstyled vb-check-list mb-4 flex-grow-1">
-              <li><i class="bi bi-check-circle-fill"></i><span><strong>30 requests / minute</strong> per API key</span></li>
-              <li><i class="bi bi-check-circle-fill"></i><span>All <strong>8 endpoints</strong> &amp; full 32,780+ wine catalog</span></li>
-              <li><i class="bi bi-check-circle-fill"></i><span>Region, variety, rating &amp; keyword search</span></li>
-              <li><i class="bi bi-check-circle-fill"></i><span>SHA-256 hashed <code>wk_...</code> API key</span></li>
-              <li><i class="bi bi-check-circle-fill"></i><span>OpenAPI 3.0.3 spec access</span></li>
+              <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span><strong>30 requests / minute</strong> per API key</span></li>
+              <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>All <strong>8 endpoints</strong> &amp; 32,780+ wine ratings</span></li>
+              <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Region, variety, rating &amp; keyword search</span></li>
+              <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>SHA-256 hashed <code>wk_...</code> API key</span></li>
+              <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>OpenAPI 3.0.3 spec access</span></li>
             </ul>
             <a href="#signup" data-select-tier="free" class="btn btn-vb-wine w-100">Create Free Key</a>
           </div>
@@ -928,11 +603,11 @@ Invoke-RestMethod -Uri <span class="tok-str">"http://localhost:3000/varieties"</
             </div>
             <p class="text-white-50 mb-4">Built for production catalogs, e-commerce filters, and high-traffic search.</p>
             <ul class="list-unstyled vb-check-list mb-4 flex-grow-1">
-              <li><i class="bi bi-check-circle-fill"></i><span><strong>300 requests / minute</strong> per API key</span></li>
-              <li><i class="bi bi-check-circle-fill"></i><span>Everything in the Free tier</span></li>
-              <li><i class="bi bi-check-circle-fill"></i><span>Standard <code>429</code> + <code>Retry-After</code> headers</span></li>
-              <li><i class="bi bi-check-circle-fill"></i><span>CORS support for browser &amp; GitHub Pages apps</span></li>
-              <li><i class="bi bi-check-circle-fill"></i><span>Self-host ready with Docker &amp; SQL Server</span></li>
+              <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span><strong>300 requests / minute</strong> per API key</span></li>
+              <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Everything in the Free tier</span></li>
+              <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Standard <code>429</code> + <code>Retry-After</code> headers</span></li>
+              <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>CORS support for browser &amp; GitHub Pages apps</span></li>
+              <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Self-host ready with Docker &amp; SQL Server</span></li>
             </ul>
             <a href="#signup" data-select-tier="pro" class="btn btn-vb-gold w-100">Try Pro Tier (Mocked)</a>
           </div>
@@ -941,7 +616,7 @@ Invoke-RestMethod -Uri <span class="tok-str">"http://localhost:3000/varieties"</
     </div>
   </section>
 
-  <!-- Instant Signup Section -->
+  <!-- Instant Signup -->
   <section id="signup" class="vb-section bg-white border-top border-bottom">
     <div class="container">
       <div class="row align-items-center g-5">
@@ -949,43 +624,43 @@ Invoke-RestMethod -Uri <span class="tok-str">"http://localhost:3000/varieties"</
           <div class="vb-section-tag mb-2">Instant Access</div>
           <h2 class="vb-section-title font-display fw-bold mb-3">Generate Your <code>wk_</code> API Key Now</h2>
           <p class="text-muted mb-4">
-            Submit your email to call <code>POST /signup</code> directly against your local API (<code>http://localhost:3000</code>). Your key is hashed with SHA-256 before storage and returned exactly once.
+            Submit your email to call <code>POST /signup</code> directly against <code class="font-mono text-dark" data-api-base>http://localhost:3000</code>. Your key is hashed with SHA-256 before storage, shown once, and automatically loaded into the Live Explorer.
           </p>
           <div class="d-flex flex-column gap-2 small text-muted">
-            <div><i class="bi bi-check2 text-success me-2"></i>No password or credit card needed (billing is mocked).</div>
-            <div><i class="bi bi-check2 text-success me-2"></i>Duplicate emails return a clean <code>409 Conflict</code> response.</div>
-            <div><i class="bi bi-check2 text-success me-2"></i>Start querying immediately with <code>x-api-key</code>.</div>
+            <div><i class="bi bi-check2 text-success me-2" aria-hidden="true"></i>No password or credit card needed (billing is mocked).</div>
+            <div><i class="bi bi-check2 text-success me-2" aria-hidden="true"></i>Duplicate emails return a clean <code>409 Conflict</code> response.</div>
+            <div><i class="bi bi-check2 text-success me-2" aria-hidden="true"></i>Automatic Explorer activation for immediate querying.</div>
           </div>
         </div>
 
         <div class="col-lg-6">
           <div class="vb-signup-card">
-            <form id="landing-signup-form">
+            <form id="signup-form">
               <div class="mb-3">
-                <label for="landing-email" class="form-label fw-semibold">Work or personal email</label>
-                <input id="landing-email" type="email" class="form-control vb-form-control form-control-lg" placeholder="you@example.com" required>
+                <label for="signup-email" class="form-label fw-semibold">Work or personal email</label>
+                <input id="signup-email" type="email" class="form-control vb-form-control form-control-lg" placeholder="you@example.com" required>
               </div>
               <div class="mb-3">
-                <label for="landing-tier" class="form-label fw-semibold">Select tier</label>
-                <select id="landing-tier" class="form-select vb-form-control form-select-lg">
+                <label for="signup-tier" class="form-label fw-semibold">Select tier</label>
+                <select id="signup-tier" class="form-select vb-form-control form-select-lg">
                   <option value="free">Free — 30 req/min</option>
                   <option value="pro">Pro — 300 req/min (mocked)</option>
                 </select>
               </div>
-              <button id="landing-signup-btn" type="submit" class="btn btn-vb-wine w-100 btn-lg">
-                Get My API Key <i class="bi bi-key ms-1"></i>
+              <button id="signup-submit" type="submit" class="btn btn-vb-wine w-100 btn-lg">
+                Get My API Key <i class="bi bi-key ms-1" aria-hidden="true"></i>
               </button>
             </form>
 
-            <div id="landing-signup-alert" class="alert d-none mt-3 mb-0 small" role="status"></div>
+            <div id="signup-alert" class="alert d-none mt-3 mb-0 small" role="status" aria-live="polite"></div>
 
-            <div id="landing-key-box" class="alert alert-warning d-none mt-3 mb-0">
+            <div id="key-reveal-box" class="alert alert-warning d-none mt-3 mb-0">
               <div class="fw-semibold small mb-2">
-                <i class="bi bi-exclamation-triangle-fill me-1"></i>Save this key now — it is shown only once:
+                <i class="bi bi-exclamation-triangle-fill me-1" aria-hidden="true"></i>Save this key now — it is shown only once:
               </div>
               <div class="d-flex gap-2 align-items-center flex-wrap">
-                <code id="landing-key-value" class="font-mono bg-white border rounded px-2 py-1 flex-grow-1 text-break text-dark"></code>
-                <button id="landing-copy-key" type="button" class="btn btn-sm btn-dark">Copy</button>
+                <code id="key-reveal-value" class="font-mono bg-white border rounded px-2 py-1 flex-grow-1 text-break text-dark"></code>
+                <button id="copy-reveal-key-btn" type="button" class="btn btn-sm btn-dark">Copy key</button>
               </div>
             </div>
           </div>
@@ -1015,7 +690,7 @@ Invoke-RestMethod -Uri <span class="tok-str">"http://localhost:3000/varieties"</
               </h3>
               <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
                 <div class="accordion-body text-muted">
-                  Keys are prefixed with <code>wk_</code>, generated with cryptographic randomness, and hashed with SHA-256 before being saved in SQL Server. The raw key is returned only once at <code>POST /signup</code>. Pass it on protected requests via the <code>x-api-key</code> HTTP header.
+                  Keys are prefixed with <code>wk_</code>, generated with cryptographic randomness, and hashed with SHA-256 before storage in SQL Server. The raw key is returned only once at <code>POST /signup</code> and sent on protected requests via the <code>x-api-key</code> header.
                 </div>
               </div>
             </div>
@@ -1028,7 +703,7 @@ Invoke-RestMethod -Uri <span class="tok-str">"http://localhost:3000/varieties"</
               </h3>
               <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
                 <div class="accordion-body text-muted">
-                  The API responds with HTTP <code>429 Too Many Requests</code>, a JSON error body (<code>rate_limit_exceeded</code>), and a <code>Retry-After</code> header indicating how many seconds to wait before retrying. Public routes (<code>/health</code>, <code>/openapi.yaml</code>, <code>/signup</code>) are excluded from API-key rate limiting.
+                  The API responds with HTTP <code>429 Too Many Requests</code>, a JSON error body (<code>rate_limit_exceeded</code>), and a <code>Retry-After</code> header indicating how many seconds to wait. Public routes (<code>/health</code>, <code>/openapi.yaml</code>, <code>/signup</code>) are excluded from API-key rate limits.
                 </div>
               </div>
             </div>
@@ -1036,12 +711,12 @@ Invoke-RestMethod -Uri <span class="tok-str">"http://localhost:3000/varieties"</
             <div class="accordion-item">
               <h3 class="accordion-header">
                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
-                  Can I call the API directly from a browser or GitHub Pages app?
+                  How do I connect GitHub Pages to a local API via Cloudflare Tunnel?
                 </button>
               </h3>
               <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
                 <div class="accordion-body text-muted">
-                  Yes. CORS is configured to allow <code>http://localhost:8000</code> and HTTPS GitHub Pages origins (<code>https://&lt;username&gt;.github.io</code>), and exposes the <code>Retry-After</code> header so browser clients can handle backoff cleanly.
+                  Run <code>cloudflared tunnel --url http://localhost:3000</code>, then click <strong>API Server</strong> inside the Live Explorer above to paste your <code>https://….trycloudflare.com</code> URL—or share a direct link with <code>?api=https://….trycloudflare.com</code>.
                 </div>
               </div>
             </div>
@@ -1054,7 +729,7 @@ Invoke-RestMethod -Uri <span class="tok-str">"http://localhost:3000/varieties"</
               </h3>
               <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
                 <div class="accordion-body text-muted">
-                  The repository includes a multi-stage <code>Dockerfile</code> producing a non-root container image with a built-in <code>healthcheck</code> CLI subcommand, plus <code>deploy/smoke-test.sh</code> to verify health, <code>401</code> enforcement, signup, and authenticated queries.
+                  The repository includes a multi-stage <code>Dockerfile</code> producing a non-root container image with a built-in <code>healthcheck</code> CLI subcommand, CI/CD publishing to GHCR, and <code>deploy/smoke-test.sh</code> for end-to-end verification.
                 </div>
               </div>
             </div>
@@ -1070,11 +745,11 @@ Invoke-RestMethod -Uri <span class="tok-str">"http://localhost:3000/varieties"</
       <div class="vb-cta-banner text-center">
         <h2 class="font-display fw-bold display-6 mb-3">Ready to Build a Smarter Wine Experience?</h2>
         <p class="opacity-75 mx-auto mb-4" style="max-width: 56ch;">
-          Get your free API key in seconds and start querying 32,780+ ratings, 404 regions, and rich tasting notes with zero setup friction.
+          Get your free API key in seconds and explore 32,780+ ratings, 404 regions, and rich tasting notes right in your browser.
         </p>
         <div class="d-flex flex-wrap justify-content-center gap-3">
           <a href="#signup" class="btn btn-vb-gold btn-lg">Get Your Free API Key</a>
-          <a href="#endpoints" class="btn btn-vb-outline-light btn-lg">Browse Endpoints</a>
+          <a href="#explorer" class="btn btn-vb-outline-light btn-lg">Try Live Explorer</a>
         </div>
       </div>
     </div>
@@ -1086,119 +761,22 @@ Invoke-RestMethod -Uri <span class="tok-str">"http://localhost:3000/varieties"</
       <div class="row align-items-center g-4">
         <div class="col-md-5">
           <img src="assets/logo.svg" alt="VinoBase" height="32" class="mb-2">
-          <p class="mb-0 small">Modern C# / .NET wine ratings API backed by EF Core &amp; SQL Server. Licensed under MIT.</p>
+          <p class="mb-0 small">Modern C# / .NET 10 wine ratings API backed by EF Core &amp; SQL Server. Licensed under MIT.</p>
         </div>
         <div class="col-md-7 text-md-end d-flex flex-wrap justify-content-md-end gap-4">
           <a href="#features">Features</a>
+          <a href="#explorer">Explorer</a>
           <a href="#endpoints">Endpoints</a>
-          <a href="#quickstart">Quick Start</a>
           <a href="#pricing">Pricing</a>
           <a href="#faq">FAQ</a>
-          <a href="http://localhost:3000/openapi.yaml" target="_blank" rel="noopener">OpenAPI Spec</a>
+          <a data-openapi-link href="http://localhost:3000/openapi.yaml" target="_blank" rel="noopener noreferrer">OpenAPI Spec</a>
         </div>
       </div>
     </div>
   </footer>
 
-  <!-- Bootstrap JS Bundle -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script>
-    (() => {
-      const API_BASE_URL = "http://localhost:3000";
-
-      // Tier shortcut buttons from pricing cards
-      document.querySelectorAll("[data-select-tier]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const tier = btn.getAttribute("data-select-tier");
-          const select = document.getElementById("landing-tier");
-          if (select && tier) {
-            select.value = tier;
-          }
-        });
-      });
-
-      // Copy active code snippet
-      const copySnippetBtn = document.getElementById("copy-snippet-btn");
-      copySnippetBtn?.addEventListener("click", async () => {
-        const activePane = document.querySelector("#quickstart .tab-pane.active pre");
-        if (!activePane) return;
-        try {
-          await navigator.clipboard.writeText(activePane.innerText);
-          copySnippetBtn.innerHTML = '<i class="bi bi-check2 me-1"></i>Copied!';
-          setTimeout(() => {
-            copySnippetBtn.innerHTML = '<i class="bi bi-clipboard me-1"></i>Copy';
-          }, 1500);
-        } catch {
-          copySnippetBtn.textContent = "Copy manually";
-        }
-      });
-
-      // Instant signup calling POST /signup
-      const form = document.getElementById("landing-signup-form");
-      const emailInput = document.getElementById("landing-email");
-      const tierSelect = document.getElementById("landing-tier");
-      const submitBtn = document.getElementById("landing-signup-btn");
-      const alertBox = document.getElementById("landing-signup-alert");
-      const keyBox = document.getElementById("landing-key-box");
-      const keyValue = document.getElementById("landing-key-value");
-      const copyKeyBtn = document.getElementById("landing-copy-key");
-
-      function showAlert(kind, text) {
-        alertBox.className = `alert alert-${kind} mt-3 mb-0 small`;
-        alertBox.textContent = text;
-        alertBox.classList.remove("d-none");
-      }
-
-      form?.addEventListener("submit", async (event) => {
-        event.preventDefault();
-        alertBox.classList.add("d-none");
-        keyBox.classList.add("d-none");
-        submitBtn.disabled = true;
-
-        try {
-          const response = await fetch(`${API_BASE_URL}/signup`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              email: emailInput.value.trim(),
-              tier: tierSelect.value
-            })
-          });
-
-          const data = await response.json().catch(() => null);
-          if (!response.ok) {
-            throw new Error(data?.message || `Signup failed with status ${response.status}.`);
-          }
-
-          keyValue.textContent = data.api_key;
-          keyBox.classList.remove("d-none");
-          showAlert(
-            "success",
-            `API key created for ${data.email} (${data.tier} tier, ${data.rate_limit_per_minute} req/min).`
-          );
-        } catch (err) {
-          const offlineHint = err instanceof TypeError
-            ? ` Could not reach ${API_BASE_URL}. Start the API locally with "dotnet run --project src" and allow this origin in CORS.`
-            : "";
-          showAlert("danger", `${err.message || "Request failed."}${offlineHint}`);
-        } finally {
-          submitBtn.disabled = false;
-        }
-      });
-
-      copyKeyBtn?.addEventListener("click", async () => {
-        if (!keyValue.textContent) return;
-        try {
-          await navigator.clipboard.writeText(keyValue.textContent);
-          copyKeyBtn.textContent = "Copied!";
-          setTimeout(() => {
-            copyKeyBtn.textContent = "Copy";
-          }, 1500);
-        } catch {
-          copyKeyBtn.textContent = "Select & copy";
-        }
-      });
-    })();
-  </script>
+  <script src="assets/config.js"></script>
+  <script src="assets/app.js"></script>
 </body>
 </html>
