@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" width="640" height="280" role="img" aria-label="Wine rating distribution from 85 to 99 across 32,780 wines">
+  <defs>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#26141a"/>
+      <stop offset="100%" stop-color="#170d11"/>
+    </linearGradient>
+    <linearGradient id="barGold" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f0d596"/>
+      <stop offset="100%" stop-color="#a87c32"/>
+    </linearGradient>
+    <linearGradient id="barWine" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c43b5d"/>
+      <stop offset="100%" stop-color="#69172c"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="280" rx="18" fill="url(#cardGrad)" stroke="#4c2832" stroke-width="1"/>
+  <text x="28" y="38" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#e8d9cf">Catalog Score Snapshot (85 – 99 Scale)</text>
+  <text x="28" y="58" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#9f8a8e">Representative distribution across 32,780+ indexed wine ratings</text>
+
+  <!-- Subtle gridlines -->
+  <line x1="28" y1="90" x2="612" y2="90" stroke="#331e24" stroke-width="1"/>
+  <line x1="28" y1="140" x2="612" y2="140" stroke="#331e24" stroke-width="1"/>
+  <line x1="28" y1="190" x2="612" y2="190" stroke="#331e24" stroke-width="1"/>
+  <line x1="28" y1="226" x2="612" y2="226" stroke="#4f3139" stroke-width="1"/>
+
+  <!-- Bars: scores 85..99 -->
+  <rect x="34" y="206" width="26" height="20" rx="5" fill="url(#barWine)" opacity="0.72"/>
+  <rect x="72" y="192" width="26" height="34" rx="5" fill="url(#barWine)" opacity="0.78"/>
+  <rect x="110" y="170" width="26" height="56" rx="5" fill="url(#barWine)" opacity="0.84"/>
+  <rect x="148" y="136" width="26" height="90" rx="5" fill="url(#barWine)" opacity="0.9"/>
+  <rect x="186" y="110" width="26" height="116" rx="5" fill="url(#barWine)"/>
+  <rect x="224" y="88" width="26" height="138" rx="5" fill="url(#barGold)"/>
+  <rect x="262" y="102" width="26" height="124" rx="5" fill="url(#barGold)"/>
+  <rect x="300" y="122" width="26" height="104" rx="5" fill="url(#barGold)" opacity="0.92"/>
+  <rect x="338" y="148" width="26" height="78" rx="5" fill="url(#barGold)" opacity="0.84"/>
+  <rect x="376" y="168" width="26" height="58" rx="5" fill="url(#barWine)" opacity="0.9"/>
+  <rect x="414" y="188" width="26" height="38" rx="5" fill="url(#barWine)" opacity="0.82"/>
+  <rect x="452" y="202" width="26" height="24" rx="5" fill="url(#barWine)" opacity="0.75"/>
+  <rect x="490" y="212" width="26" height="14" rx="5" fill="url(#barWine)" opacity="0.7"/>
+  <rect x="528" y="218" width="26" height="8" rx="4" fill="url(#barWine)" opacity="0.65"/>
+  <rect x="566" y="221" width="26" height="5" rx="2.5" fill="url(#barGold)" opacity="0.9"/>
+
+  <!-- Labels -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#b9a5a8" text-anchor="middle">
+    <text x="47" y="248">85</text>
+    <text x="85" y="248">86</text>
+    <text x="123" y="248">87</text>
+    <text x="161" y="248">88</text>
+    <text x="199" y="248">89</text>
+    <text x="237" y="248" fill="#f0d596">90</text>
+    <text x="275" y="248" fill="#f0d596">91</text>
+    <text x="313" y="248">92</text>
+    <text x="351" y="248">93</text>
+    <text x="389" y="248">94</text>
+    <text x="427" y="248">95</text>
+    <text x="465" y="248">96</text>
+    <text x="503" y="248">97</text>
+    <text x="541" y="248">98</text>
+    <text x="579" y="248">99</text>
+  </g>
+</svg>

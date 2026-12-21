@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 44" width="180" height="44" role="img" aria-label="VinoBase">
+  <defs>
+    <linearGradient id="vb-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8b223d"/>
+      <stop offset="100%" stop-color="#430d1b"/>
+    </linearGradient>
+    <linearGradient id="vb-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#edd395"/>
+      <stop offset="100%" stop-color="#c39a4b"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="4" width="36" height="36" rx="10" fill="url(#vb-bg)"/>
+  <path d="M13.5 11.5h13l-1.2 8.9c-.4 2.9-2.4 5-5.3 5.4v5.7h4.2v2.2H15.8v-2.2H20v-5.7c-2.9-.4-4.9-2.5-5.3-5.4l-1.2-8.9z" fill="url(#vb-gold)"/>
+  <path d="M15.1 17.5h9.8l-.4 2.5c-.3 2.1-1.9 3.6-4.5 3.6s-4.2-1.5-4.5-3.6l-.4-2.5z" fill="#6d172d"/>
+  <text x="48" y="29" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.03em" fill="#ffffff">Vino<tspan fill="#e5c886">Base</tspan></text>
+</svg>
