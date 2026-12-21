@@ -5,6 +5,12 @@ using WineApi.Endpoints;
 
 const string CorsPolicyName = "FrontendCors";
 
+if (args.Length > 0 && string.Equals(args[0], HealthCheckRunner.SubcommandName, StringComparison.OrdinalIgnoreCase))
+{
+    var healthUrl = HealthCheckRunner.ResolveUrl(args, Environment.GetEnvironmentVariable("ASPNETCORE_URLS"));
+    return await HealthCheckRunner.RunAsync(healthUrl);
+}
+
 var builder = WebApplication.CreateBuilder(args);
 
 if (builder.Environment.IsDevelopment() && string.IsNullOrWhiteSpace(builder.Configuration["urls"]))
@@ -63,6 +69,7 @@ app.MapWineEndpoints();
 app.MapReferenceEndpoints();
 
 app.Run();
+return 0;
 
 static bool IsAllowedOrigin(string origin, HashSet<string> allowedOrigins)
 {
